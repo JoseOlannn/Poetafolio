@@ -1,18 +1,27 @@
 @import "tailwindcss";
 
 @theme inline {
-  --color-paper: #f9f6f0;
-  --color-paper-2: #f3eee4;
-  --color-ink: #262119;
-  --color-muted: #6e6556;
-  --color-line: #e6dfd0;
-  --color-terra: #d96c4a;
-  --color-mustard: #e8b84b;
-  --color-sage: #7ba78d;
-  --color-ocean: #2b4963;
+  --color-paper: #ffffff;
+  --color-paper-2: #f5f7fb;
+  --color-ink: #11131a;
+  --color-muted: #52586b;
+  --color-line: #e2e6f0;
+
+  /* Studio Palette */
+  --color-emerald: #00d67d;
+  --color-emerald-deep: #008a52;
+  --color-indigo: #4f1bf7;
+  --color-canary: #ffe44d;
+  --color-canary-deep: #9c7400;
+
+  /* Legacy aliases mapped to studio palette */
+  --color-terra: #4f1bf7;
+  --color-mustard: #ffe44d;
+  --color-sage: #00d67d;
+  --color-ocean: #11131a;
 
   --font-sans: var(--font-inter);
-  --font-display: var(--font-montserrat);
+  --font-display: var(--font-space-grotesk);
   --font-mono: var(--font-jetbrains);
 }
 
@@ -22,31 +31,27 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
 }
 
 body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-  /* papel — textura de puntos extremadamente sutil */
-  background-image: radial-gradient(
-    rgba(38, 33, 25, 0.035) 1px,
-    transparent 1px
-  );
-  background-size: 26px 26px;
 }
 
 ::selection {
-  background: var(--color-mustard);
+  background: var(--color-canary);
   color: var(--color-ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--color-terra);
+  outline: 2px solid var(--color-indigo);
   outline-offset: 3px;
-  border-radius: 2px;
+  border-radius: 4px;
 }
 
 /* ---------- utilidades ---------- */
@@ -63,11 +68,20 @@ body {
   text-wrap: balance;
 }
 
-/* etiqueta técnica mono, estilo anotación de código */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* etiqueta técnica mono, estilo anotación editorial */
 .eyebrow {
   font-family: var(--font-mono);
-  font-size: 0.8rem;
-  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
   color: var(--color-muted);
 }
@@ -83,44 +97,68 @@ body {
 
 /* chip de tecnología */
 .chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.42rem;
   font-family: var(--font-mono);
   font-size: 0.72rem;
-  letter-spacing: 0.02em;
-  padding: 0.28rem 0.62rem;
+  letter-spacing: 0.01em;
+  padding: 0.34rem 0.72rem;
   border: 1px solid var(--color-line);
   border-radius: 999px;
   color: var(--color-ink);
-  background: transparent;
+  background: var(--color-paper);
   transition:
     border-color 0.25s var(--ease-out),
     color 0.25s var(--ease-out),
     transform 0.25s var(--ease-out),
-    background-color 0.25s var(--ease-out);
+    background-color 0.25s var(--ease-out),
+    box-shadow 0.25s var(--ease-out);
 }
 
 .chip:hover {
-  border-color: var(--color-terra);
-  color: var(--color-terra);
+  border-color: var(--color-indigo);
+  color: var(--color-indigo);
+  background-color: rgba(79, 27, 247, 0.04);
   transform: translateY(-1px);
+  box-shadow: 0 6px 16px -10px rgba(79, 27, 247, 0.35);
 }
 
 /* fondo geométrico abstracto para portada de proyecto */
 .project-cover-grid {
   background-image:
-    linear-gradient(rgba(255, 255, 255, 0.35) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.35) 1px, transparent 1px);
+    linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
   background-size: 24px 24px;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
+/* carrusel infinito continuo sin saltos de costura */
+@keyframes marquee-scroll {
+  0% {
+    transform: translate3d(0, 0, 0);
   }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
+  100% {
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 28s linear infinite;
+  will-change: transform;
+}
+
+@media (min-width: 768px) {
+  .marquee-track {
+    animation-duration: 36s;
+  }
+}
+
+.marquee-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (hover: hover) {
+  .marquee-wrapper:hover .marquee-track {
+    animation-play-state: paused;
   }
 }

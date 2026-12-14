@@ -34,10 +34,10 @@ export default function SignatureLine({
           y2="0"
           gradientUnits="userSpaceOnUse"
         >
-          <stop offset="0" stopColor="#d96c4a" />
-          <stop offset="0.35" stopColor="#e8b84b" />
-          <stop offset="0.68" stopColor="#7ba78d" />
-          <stop offset="1" stopColor="#2b4963" />
+          <stop offset="0" stopColor="#00d67d" />
+          <stop offset="0.45" stopColor="#4f1bf7" />
+          <stop offset="0.8" stopColor="#ffe44d" />
+          <stop offset="1" stopColor="#00d67d" />
         </linearGradient>
       </defs>
       <motion.path
@@ -47,7 +47,7 @@ export default function SignatureLine({
         strokeLinecap="round"
         initial={{ pathLength: 0, opacity: 0 }}
         animate={{ pathLength: 1, opacity: 1 }}
-        transition={{ duration: reduce ? 0 : 1.6, delay: reduce ? 0 : 0.65, ease: [0.22, 1, 0.36, 1] }}
+        transition={{ duration: reduce ? 0 : 1.4, delay: reduce ? 0 : 0.45, ease: [0.22, 1, 0.36, 1] }}
       />
     </svg>
   );
@@ -68,11 +68,11 @@ export function Reveal({
   return (
     <motion.div
       className={className}
-      initial={reduce ? false : { opacity: 0, y, filter: "blur(4px)" }}
-      whileInView={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-      viewport={{ once: true, margin: "-56px", amount: 0.18 }}
+      initial={reduce ? false : { opacity: 0, y }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-56px", amount: 0.15 }}
       transition={{
-        duration: reduce ? 0 : 0.62,
+        duration: reduce ? 0 : 0.55,
         delay: reduce ? 0 : delay,
         ease: [0.22, 1, 0.36, 1],
       }}
@@ -97,10 +97,10 @@ export function Stagger({
       className={className}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once: true, margin: "-56px", amount: 0.15 }}
+      viewport={{ once: true, margin: "-56px", amount: 0.12 }}
       variants={{
         hidden: {},
-        visible: { transition: { staggerChildren: reduce ? 0 : stagger, delayChildren: 0.06 } },
+        visible: { transition: { staggerChildren: reduce ? 0 : stagger, delayChildren: 0.05 } },
       }}
     >
       {children}
@@ -122,12 +122,11 @@ export function StaggerItem({
     <motion.div
       className={className}
       variants={{
-        hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y, filter: "blur(4px)" as unknown as string },
+        hidden: reduce ? { opacity: 1, y: 0 } : { opacity: 0, y },
         visible: {
           opacity: 1,
           y: 0,
-          filter: "blur(0px)" as unknown as string,
-          transition: { duration: 0.58, ease: [0.22, 1, 0.36, 1] },
+          transition: { duration: 0.52, ease: [0.22, 1, 0.36, 1] },
         },
       }}
     >

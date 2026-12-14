@@ -11,13 +11,17 @@ import Stack from "@/components/Stack";
 import Certifications from "@/components/Certifications";
 import Experience from "@/components/Experience";
 import Infocod from "@/components/Infocod";
+import SideRails from "@/components/SideRails";
+import StudioMarquee from "@/components/StudioMarquee";
 
 export default function Home() {
   return (
     <>
       <Navbar />
+      <SideRails />
       <main>
         <Hero />
+        <StudioMarquee />
         <About />
         <Services />
         <Projects />

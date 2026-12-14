@@ -3,12 +3,14 @@ export const navLinksData = {
     { label: "Sobre mí", href: "#sobre-mi" },
     { label: "Proyectos", href: "#proyectos" },
     { label: "Stack", href: "#stack" },
+    { label: "Infocod", href: "#infocod" },
   ],
   en: [
     { label: "About me", href: "#sobre-mi" },
     { label: "Projects", href: "#proyectos" },
     { label: "Stack", href: "#stack" },
-  ]
+    { label: "Infocod", href: "#infocod" },
+  ],
 };
 
 export const socials = [

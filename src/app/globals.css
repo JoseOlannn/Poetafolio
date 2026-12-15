@@ -124,12 +124,13 @@ body {
   box-shadow: 0 6px 16px -10px rgba(79, 27, 247, 0.35);
 }
 
-/* fondo geométrico abstracto para portada de proyecto */
+/* brillo suave para portada de proyecto */
 .project-cover-grid {
-  background-image:
-    linear-gradient(rgba(255, 255, 255, 0.22) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(255, 255, 255, 0.22) 1px, transparent 1px);
-  background-size: 24px 24px;
+  background-image: radial-gradient(
+    circle at 25% 25%,
+    rgba(255, 255, 255, 0.24),
+    transparent 65%
+  );
 }
 
 /* carrusel infinito continuo sin saltos de costura */

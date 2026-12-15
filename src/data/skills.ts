@@ -10,27 +10,27 @@ export const skillGroupsData = {
     {
       title: "Desarrollo de Software",
       accent: "terra" as const,
-      skills: ["Python", "TypeScript", "JavaScript", "Java", "C/C++", "PHP", "React", "Next.js", "Angular", "Node.js", "NestJS", "Django", "Desarrollo Web", "Frontend", "Backend", "APIs", "Arquitectura de Software"],
+      skills: ["Python", "TypeScript", "JavaScript", "Java", "C/C++", "PHP", "React", "React Native", "Next.js", "Angular", "Tailwind CSS", "Zustand", "Node.js", "NestJS", "Django", "Leaflet", "Desarrollo Web", "Frontend", "Backend", "APIs", "Arquitectura de Software"],
     },
     {
       title: "Bases de Datos",
       accent: "ocean" as const,
-      skills: ["PostgreSQL", "MySQL", "SQL Server", "MongoDB", "SQL", "Modelado de Datos", "Diseño de Bases de Datos", "Consultas y Optimización"],
+      skills: ["PostgreSQL", "MySQL", "SQL Server", "MongoDB", "Supabase", "SQLite", "SQL", "Modelado de Datos", "Diseño de Bases de Datos", "Consultas y Optimización"],
     },
     {
       title: "Data, BI & AI",
       accent: "mustard" as const,
-      skills: ["Python", "Pandas", "NumPy", "scikit-learn", "Power BI", "Business Intelligence", "Data Analysis", "Data Visualization", "Machine Learning", "Inteligencia Artificial"],
+      skills: ["Python", "Pandas", "NumPy", "scikit-learn", "Jupyter", "Power BI", "Business Intelligence", "Data Analysis", "Data Visualization", "Data Engineering", "Machine Learning", "Inteligencia Artificial", "IA Generativa"],
     },
     {
       title: "Ingeniería & Metodologías",
       accent: "sage" as const,
-      skills: ["POO", "Arquitectura MVC", "Diseño de Sistemas", "Scrum", "Kanban", "Clean Code", "Buenas Prácticas", "Resolución de Problemas", "Documentación Técnica"],
+      skills: ["POO", "Arquitectura MVC", "Arquitectura Modular", "Diseño de Sistemas", "RBAC", "Offline-first", "Scrum", "Kanban", "Clean Code", "Buenas Prácticas", "Resolución de Problemas", "Documentación Técnica"],
     },
     {
       title: "Cloud & DevOps",
       accent: "ocean" as const,
-      skills: ["AWS", "Microsoft Azure", "Google Cloud", "Oracle Cloud", "Docker", "Git", "GitHub", "Linux", "CI/CD", "IaC", "Cloud Architecture", "Cloud Fundamentals", "Version Control", "Containerización"],
+      skills: ["AWS", "Microsoft Azure", "Google Cloud", "Oracle Cloud", "Docker", "Vercel", "Git", "GitHub", "Linux", "Red Hat", "CI/CD", "SRE", "IaC", "Cloud Architecture", "Cloud Fundamentals", "Version Control", "Containerización"],
     },
     {
       title: "Ecosistema",
@@ -42,27 +42,27 @@ export const skillGroupsData = {
     {
       title: "Software Development",
       accent: "terra" as const,
-      skills: ["Python", "TypeScript", "JavaScript", "Java", "C/C++", "PHP", "React", "Next.js", "Angular", "Node.js", "NestJS", "Django", "Web Development", "Frontend", "Backend", "APIs", "Software Architecture"],
+      skills: ["Python", "TypeScript", "JavaScript", "Java", "C/C++", "PHP", "React", "React Native", "Next.js", "Angular", "Tailwind CSS", "Zustand", "Node.js", "NestJS", "Django", "Leaflet", "Web Development", "Frontend", "Backend", "APIs", "Software Architecture"],
     },
     {
       title: "Databases",
       accent: "ocean" as const,
-      skills: ["PostgreSQL", "MySQL", "SQL Server", "MongoDB", "SQL", "Data Modeling", "Database Design", "Queries & Optimization"],
+      skills: ["PostgreSQL", "MySQL", "SQL Server", "MongoDB", "Supabase", "SQLite", "SQL", "Data Modeling", "Database Design", "Queries & Optimization"],
     },
     {
       title: "Data, BI & AI",
       accent: "mustard" as const,
-      skills: ["Python", "Pandas", "NumPy", "scikit-learn", "Power BI", "Business Intelligence", "Data Analysis", "Data Visualization", "Machine Learning", "Artificial Intelligence"],
+      skills: ["Python", "Pandas", "NumPy", "scikit-learn", "Jupyter", "Power BI", "Business Intelligence", "Data Analysis", "Data Visualization", "Data Engineering", "Machine Learning", "Artificial Intelligence", "Generative AI"],
     },
     {
       title: "Engineering & Methodologies",
       accent: "sage" as const,
-      skills: ["OOP", "MVC Architecture", "System Design", "Scrum", "Kanban", "Clean Code", "Best Practices", "Problem Solving", "Technical Documentation"],
+      skills: ["OOP", "MVC Architecture", "Modular Architecture", "System Design", "RBAC", "Offline-first", "Scrum", "Kanban", "Clean Code", "Best Practices", "Problem Solving", "Technical Documentation"],
     },
     {
       title: "Cloud & DevOps",
       accent: "ocean" as const,
-      skills: ["AWS", "Microsoft Azure", "Google Cloud", "Oracle Cloud", "Docker", "Git", "GitHub", "Linux", "CI/CD", "IaC", "Cloud Architecture", "Cloud Fundamentals", "Version Control", "Containerization"],
+      skills: ["AWS", "Microsoft Azure", "Google Cloud", "Oracle Cloud", "Docker", "Vercel", "Git", "GitHub", "Linux", "Red Hat", "CI/CD", "SRE", "IaC", "Cloud Architecture", "Cloud Fundamentals", "Version Control", "Containerization"],
     },
     {
       title: "Ecosystem",

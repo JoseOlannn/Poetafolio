@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { socials } from "@/data/site";
 import { Reveal, Stagger, StaggerItem } from "./SignatureLine";
-import { Magnetic, SpotlightCard } from "./MotionPrimitives";
+import { Magnetic } from "./MotionPrimitives";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -55,103 +55,92 @@ export default function Contact() {
   };
 
   return (
-    <section id="contacto" className="scroll-mt-24 px-5 py-16 sm:px-6 md:py-28 md:px-10">
-      <div className="mx-auto max-w-4xl">
+    <section id="contacto" className="scroll-mt-24 border-t border-line px-5 py-20 sm:px-6 md:py-32 md:px-10">
+      <div className="mx-auto max-w-4xl text-center">
         <Reveal>
-          <SpotlightCard className="relative rounded-3xl border border-line bg-white p-6 text-center shadow-[0_24px_64px_-32px_rgba(17,19,26,0.18)] sm:p-12 md:p-14">
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -right-12 -top-12 h-40 w-40 rounded-full bg-emerald/15 blur-2xl"
-            />
-            <span
-              aria-hidden
-              className="pointer-events-none absolute -bottom-12 -left-12 h-40 w-40 rounded-full bg-indigo/12 blur-2xl"
-            />
-
-            <p className="eyebrow flex items-center justify-center gap-2">
-              <span className="font-semibold text-indigo">{"//"}</span> 09 · {language === "en" ? "Contact" : "Contacto"}
-            </p>
-            <h2 className="font-display mt-5 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-              {language === "en" ? (
-                <>
-                  Shall we build <span className="text-indigo">something?</span>
-                </>
-              ) : (
-                <>
-                  ¿Construimos <span className="text-indigo">algo juntos?</span>
-                </>
-              )}
-            </h2>
-            <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              {language === "en"
-                ? "If you have an idea, project or problem that can be turned into software, let's talk."
-                : "Si tienes una idea, proyecto o problema que pueda convertirse en software, hablemos."}
-            </p>
-
-            <Stagger className="mt-9 flex flex-col items-stretch justify-center gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5" stagger={0.07}>
-              {socials.map((s) => (
-                <StaggerItem key={s.label} className="w-full sm:w-auto">
-                  <Magnetic className="w-full sm:w-auto">
-                    <motion.a
-                      href={s.href}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      whileHover={{ y: -2 }}
-                      whileTap={{ scale: 0.98 }}
-                      transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                      className="group flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-ink/15 bg-white px-6 py-3 font-mono text-sm font-medium text-ink transition-all duration-300 hover:border-indigo hover:bg-indigo hover:text-white hover:shadow-[0_14px_28px_-14px_rgba(79,27,247,0.45)] sm:w-auto"
-                    >
-                      <span className="text-muted transition-colors group-hover:text-white">
-                        {iconFor(s.label)}
-                      </span>
-                      {s.label}
-                    </motion.a>
-                  </Magnetic>
-                </StaggerItem>
-              ))}
-
-              <StaggerItem className="w-full sm:w-auto">
-                <Magnetic className="w-full sm:w-auto">
-                  <motion.button
-                    type="button"
-                    onClick={handleCopyEmail}
-                    whileHover={{ y: -2 }}
-                    whileTap={{ scale: 0.98 }}
-                    className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border px-6 py-3 font-mono text-sm font-medium transition-all duration-300 sm:w-auto ${
-                      copied
-                        ? "border-emerald bg-emerald text-ink"
-                        : "border-line bg-paper-2 text-ink hover:border-emerald hover:bg-emerald/15"
-                    }`}
-                  >
-                    {copied ? (
-                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <polyline points="20 6 9 17 4 12" />
-                      </svg>
-                    ) : (
-                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                      </svg>
-                    )}
-                    <span>
-                      {copied
-                        ? language === "en"
-                          ? "Email copied!"
-                          : "¡Correo copiado!"
-                        : language === "en"
-                          ? "Copy email"
-                          : "Copiar correo"}
-                    </span>
-                  </motion.button>
-                </Magnetic>
-              </StaggerItem>
-            </Stagger>
-
-            <p className="mt-10 break-all font-mono text-xs text-muted">
-              <span className="font-semibold text-emerald-deep">{"//"}</span> {EMAIL_ADDRESS} · let&apos;s build something.
-            </p>
-          </SpotlightCard>
+          <p className="eyebrow flex items-center justify-center gap-2">
+            <span className="font-semibold text-indigo">{"//"}</span> 09 · {language === "en" ? "Contact" : "Contacto"}
+          </p>
+          <h2 className="font-display mt-5 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
+            {language === "en" ? (
+              <>
+                Shall we build <span className="text-indigo">something?</span>
+              </>
+            ) : (
+              <>
+                ¿Construimos <span className="text-indigo">algo juntos?</span>
+              </>
+            )}
+          </h2>
+          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
+            {language === "en"
+              ? "If you have an idea, project or problem that can be turned into software, let's talk."
+              : "Si tienes una idea, proyecto o problema que pueda convertirse en software, hablemos."}
+          </p>
         </Reveal>
+
+        <Stagger className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5" stagger={0.07}>
+          {socials.map((s) => (
+            <StaggerItem key={s.label} className="w-full sm:w-auto">
+              <Magnetic className="w-full sm:w-auto">
+                <motion.a
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -2 }}
+                  whileTap={{ scale: 0.98 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 18 }}
+                  className="group flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-ink/15 bg-white/90 px-6 py-3 font-mono text-sm font-medium text-ink backdrop-blur-sm transition-all duration-300 hover:border-indigo hover:bg-indigo hover:text-white hover:shadow-[0_14px_28px_-14px_rgba(79,27,247,0.45)] sm:w-auto"
+                >
+                  <span className="text-muted transition-colors group-hover:text-white">
+                    {iconFor(s.label)}
+                  </span>
+                  {s.label}
+                </motion.a>
+              </Magnetic>
+            </StaggerItem>
+          ))}
+
+          <StaggerItem className="w-full sm:w-auto">
+            <Magnetic className="w-full sm:w-auto">
+              <motion.button
+                type="button"
+                onClick={handleCopyEmail}
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.98 }}
+                className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border px-6 py-3 font-mono text-sm font-medium transition-all duration-300 sm:w-auto ${
+                  copied
+                    ? "border-emerald bg-emerald text-ink"
+                    : "border-line bg-paper-2 text-ink hover:border-emerald hover:bg-emerald/15"
+                }`}
+              >
+                {copied ? (
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <polyline points="20 6 9 17 4 12" />
+                  </svg>
+                ) : (
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                  </svg>
+                )}
+                <span>
+                  {copied
+                    ? language === "en"
+                      ? "Email copied!"
+                      : "¡Correo copiado!"
+                    : language === "en"
+                      ? "Copy email"
+                      : "Copiar correo"}
+                </span>
+              </motion.button>
+            </Magnetic>
+          </StaggerItem>
+        </Stagger>
+
+        <p className="mt-10 break-all font-mono text-xs text-muted">
+          <span className="font-semibold text-emerald-deep">{"//"}</span> {EMAIL_ADDRESS} · let&apos;s build something.
+        </p>
       </div>
     </section>
   );

@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
 import Image from "next/image";
 import SignatureLine from "./SignatureLine";
-import WarpGrid from "./WarpGrid";
 import TechIcon from "./TechIcon";
 import { Magnetic, TiltCard } from "./MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
@@ -57,12 +56,9 @@ export default function Hero() {
       id="inicio"
       className="relative flex min-h-[100dvh] items-center overflow-hidden px-5 pt-24 pb-14 sm:px-6 md:px-10 md:pt-28 md:pb-20"
     >
-      {/* Cuadrícula blanca reactiva al puntero + esferas/anillos circulares */}
-      <WarpGrid variant="paper" gridSize={40} radius={210} strength={42} className="opacity-90" />
-
       <motion.div
         style={{ y: yParallax, opacity: opacityFade }}
-        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-10"
+        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12"
       >
         {/* Columna izquierda */}
         <motion.div
@@ -71,9 +67,9 @@ export default function Hero() {
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           className="relative min-w-0"
         >
-          {/* Tarjeta compacta de perfil solo para móvil/tablet */}
-          <div className="mb-6 flex items-center gap-3.5 rounded-2xl border border-line bg-white/95 p-3 shadow-xs backdrop-blur-sm lg:hidden">
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-xl border border-line">
+          {/* Perfil compacto en móvil/tablet */}
+          <div className="mb-6 flex items-center gap-3.5 border-b border-line pb-5 lg:hidden">
+            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-emerald/60">
               <Image
                 src="/images/Jose_Olan.jpeg"
                 alt="Jose Olan"
@@ -113,13 +109,13 @@ export default function Hero() {
             </span>
           </div>
 
-          {/* Título principal moderno Space Grotesk */}
-          <h1 className="font-display mt-2 lg:mt-5 text-[2.75rem] font-bold leading-[0.95] tracking-[-0.04em] text-ink sm:text-6xl lg:text-[72px]">
+          {/* Título principal Space Grotesk con colores vibrantes */}
+          <h1 className="font-display mt-2 lg:mt-5 text-[2.8rem] font-bold leading-[0.95] tracking-[-0.04em] text-ink sm:text-6xl lg:text-[72px]">
             Jose <span className="text-indigo">Olan</span>
             <span className="text-emerald">.</span>
           </h1>
 
-          {/* Subtitular limpio y moderno */}
+          {/* Subtitular */}
           <p className="mt-3.5 font-display text-lg font-semibold tracking-tight text-ink sm:text-2xl">
             {language === "en" ? (
               <>
@@ -132,11 +128,11 @@ export default function Hero() {
             )}
           </p>
 
-          {/* Rotador automático + selector manual de las 4 áreas */}
+          {/* Rotador automático abierto y limpio (sin caja pesada) */}
           <div
             onMouseEnter={() => setIsPaused(true)}
             onMouseLeave={() => setIsPaused(false)}
-            className="mt-5 max-w-full rounded-2xl border border-line bg-white/95 p-3.5 shadow-xs backdrop-blur-sm sm:inline-flex sm:flex-col"
+            className="mt-6 border-l-2 border-indigo pl-4"
           >
             <div className="flex min-h-[26px] items-center gap-2.5">
               <span
@@ -165,9 +161,8 @@ export default function Hero() {
               </div>
             </div>
 
-            {/* Pills interactivos para cambiar de área al instante */}
             <div
-              className="mt-2.5 flex flex-wrap items-center gap-1.5"
+              className="mt-2.5 flex flex-wrap items-center gap-3"
               role="tablist"
               aria-label={language === "en" ? "Areas of expertise" : "Áreas de especialidad"}
             >
@@ -180,21 +175,26 @@ export default function Hero() {
                     role="tab"
                     aria-selected={active}
                     onClick={() => setRoleIndex(idx)}
-                    className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-medium transition-all sm:text-[11px] ${
-                      active
-                        ? "bg-ink text-white shadow-xs"
-                        : "bg-paper-2 text-muted hover:bg-indigo/10 hover:text-indigo"
+                    className={`relative pb-1 font-mono text-[11px] transition-colors ${
+                      active ? "font-semibold text-indigo" : "text-muted hover:text-ink"
                     }`}
                   >
                     {role.short}
+                    {active && (
+                      <motion.span
+                        layoutId="hero-role-underline"
+                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
+                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-indigo"
+                      />
+                    )}
                   </button>
                 );
               })}
             </div>
           </div>
 
-          {/* Descripción */}
-          <p className="mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-[18px]">
+          {/* Descripción con acentos vibrantes */}
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[18px]">
             {language === "en" ? (
               <>
                 Full Stack Developer. Building solutions with{" "}
@@ -216,12 +216,12 @@ export default function Hero() {
             )}
           </p>
 
-          {/* Tira rápida de tecnologías con iconos */}
-          <div className="mt-5 flex flex-wrap items-center gap-1.5">
+          {/* Tira limpia de tecnologías con iconos */}
+          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
             {CORE_STACK.map((tech) => (
               <span
                 key={tech}
-                className="inline-flex items-center gap-1.5 rounded-full border border-line bg-white/95 px-2.5 py-1 font-mono text-[11px] font-medium text-ink shadow-[0_2px_8px_-6px_rgba(17,19,26,0.2)]"
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-muted transition-colors hover:text-ink"
               >
                 <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
                 <span>{tech}</span>
@@ -247,7 +247,7 @@ export default function Hero() {
             <Magnetic className="w-full sm:w-auto">
               <a
                 href="#contacto"
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-ink/15 bg-white px-7 py-3.5 font-mono text-sm font-medium text-ink transition-all duration-300 hover:border-indigo hover:text-indigo hover:shadow-[0_12px_24px_-14px_rgba(79,27,247,0.22)] sm:w-auto"
+                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/90 px-7 py-3.5 font-mono text-sm font-medium text-ink backdrop-blur-sm transition-all duration-300 hover:border-indigo hover:text-indigo hover:shadow-[0_12px_24px_-14px_rgba(79,27,247,0.22)] sm:w-auto"
               >
                 {language === "en" ? "Connect" : "Conectar"}
               </a>
@@ -255,43 +255,36 @@ export default function Hero() {
           </div>
         </motion.div>
 
-        {/* Columna derecha: Ventana 3D limpia sin stickers encima */}
+        {/* Columna derecha: Retrato limpio sin barra macOS + acento esmeralda */}
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+          transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
           style={{ y: imageY }}
           className="relative hidden lg:block"
         >
           <div
             aria-hidden
-            className="absolute inset-0 mx-auto max-w-[440px] translate-x-3 translate-y-3 rounded-[26px] border-2 border-emerald/70 bg-emerald/10"
+            className="absolute inset-0 mx-auto max-w-[400px] translate-x-3 translate-y-3 rounded-2xl border-2 border-emerald/70 bg-emerald/10"
           />
 
-          <TiltCard className="relative mx-auto w-full max-w-[440px] rounded-[24px]">
-            <div className="relative flex aspect-[4/3.4] w-full flex-col rounded-[24px] border border-line bg-white p-5 shadow-[0_24px_64px_-24px_rgba(17,19,26,0.2)]">
-              <div className="flex items-center gap-1.5 border-b border-line pb-4">
-                <span className="h-3 w-3 rounded-full bg-emerald" />
-                <span className="h-3 w-3 rounded-full bg-canary border border-ink/15" />
-                <span className="h-3 w-3 rounded-full bg-indigo" />
-                <span className="ml-auto font-mono text-xs text-muted">jose_olan.dev</span>
-              </div>
-
-              <div className="group relative mt-5 flex-1 w-full overflow-hidden rounded-xl border border-line">
+          <TiltCard className="relative mx-auto w-full max-w-[400px] rounded-2xl" maxTilt={4}>
+            <div className="overflow-hidden rounded-2xl bg-white shadow-[0_28px_72px_-28px_rgba(17,19,26,0.28)] ring-1 ring-ink/8">
+              <div className="group relative aspect-[4/4.2] w-full overflow-hidden">
                 <Image
                   src="/images/Jose_Olan.jpeg"
                   alt="Jose Olan"
                   fill
                   priority
-                  sizes="440px"
+                  sizes="400px"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                 />
                 <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-60" />
               </div>
 
-              <div className="mt-4 flex items-center justify-between font-mono text-[11px] text-muted">
-                <span className="inline-flex items-center gap-1.5 rounded-full bg-paper-2 px-2.5 py-1 text-ink">
-                  <span className="h-1.5 w-1.5 rounded-full bg-indigo" />
+              <div className="flex items-center justify-between border-t border-line bg-white px-5 py-3.5 font-mono text-[11px] text-muted">
+                <span className="inline-flex items-center gap-2 font-medium text-ink">
+                  <span className="h-2 w-2 rounded-full bg-indigo" />
                   Full Stack · Cloud
                 </span>
                 <span>Tabasco, MX</span>

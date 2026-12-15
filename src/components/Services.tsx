@@ -3,7 +3,6 @@
 import SectionHeading from "./SectionHeading";
 import TechIcon from "./TechIcon";
 import { Stagger, StaggerItem } from "./SignatureLine";
-import { SpotlightCard } from "./MotionPrimitives";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -124,41 +123,37 @@ export default function Services() {
           }
         />
 
-        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2 md:mt-14" stagger={0.08}>
+        {/* Filas abiertas con iconos vibrantes y divisores 1px (sin 4 cajas pesadas) */}
+        <Stagger className="mt-12 divide-y divide-line border-y border-line md:mt-14" stagger={0.07}>
           {services.map((s) => {
             const isLightAccent = s.accent === "#ffe44d" || s.accent === "#00d67d";
             return (
               <StaggerItem key={s.title}>
                 <motion.div
-                  whileHover={{ y: -4 }}
-                  transition={{ type: "spring", stiffness: 300, damping: 22 }}
-                  className="h-full"
+                  whileHover={{ x: 4 }}
+                  transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                  className="group grid gap-5 py-8 transition-colors duration-300 hover:bg-paper-2/60 md:grid-cols-[72px_250px_1fr_auto] md:items-center md:px-4"
                 >
-                  <SpotlightCard className="group flex h-full flex-col rounded-2xl border border-line bg-white p-6 transition-all duration-300 hover:border-ink/20 hover:shadow-[0_24px_48px_-28px_rgba(17,19,26,0.18)] sm:p-8 md:p-9">
-                    <div className="flex items-center justify-between gap-4">
-                      <div className="flex items-center gap-3">
-                        <span
-                          className="flex h-10 w-10 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105"
-                          style={{
-                            backgroundColor: s.accent,
-                            color: isLightAccent ? "#11131a" : "#ffffff",
-                          }}
-                        >
-                          <ServiceIcon index={s.index} />
-                        </span>
-                        <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
-                      </div>
-                      <span className="inline-flex items-center gap-2 font-mono text-sm font-bold text-muted">
-                        <span>{s.index}</span>
-                        <span className="opacity-0 transition-all duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-indigo group-hover:opacity-100" aria-hidden>
-                          ↗
-                        </span>
-                      </span>
-                    </div>
+                  <span className="font-mono text-xs font-bold tracking-widest text-indigo">
+                    {s.index}
+                  </span>
 
-                    <p className="mt-4 text-[15px] leading-relaxed text-muted">{s.lead}</p>
+                  <div className="flex items-center gap-3.5">
+                    <span
+                      className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl transition-transform duration-300 group-hover:scale-105"
+                      style={{
+                        backgroundColor: s.accent,
+                        color: isLightAccent ? "#11131a" : "#ffffff",
+                      }}
+                    >
+                      <ServiceIcon index={s.index} />
+                    </span>
+                    <h3 className="font-display text-xl font-bold text-ink">{s.title}</h3>
+                  </div>
 
-                    <div className="mt-6 flex flex-wrap gap-2">
+                  <div>
+                    <p className="text-[15px] leading-relaxed text-muted">{s.lead}</p>
+                    <div className="mt-3 flex flex-wrap gap-1.5">
                       {s.tags.map((tag) => (
                         <span key={tag} className="chip">
                           <TechIcon name={tag} className="h-3.5 w-3.5 shrink-0" />
@@ -166,13 +161,14 @@ export default function Services() {
                         </span>
                       ))}
                     </div>
+                  </div>
 
-                    <span
-                      aria-hidden
-                      className="mt-6 block h-0.5 w-10 rounded-full transition-all duration-300 group-hover:w-full"
-                      style={{ backgroundColor: s.accent }}
-                    />
-                  </SpotlightCard>
+                  <span
+                    aria-hidden
+                    className="hidden font-mono text-lg text-muted/50 transition-all duration-300 group-hover:translate-x-1 group-hover:text-indigo md:inline-block"
+                  >
+                    →
+                  </span>
                 </motion.div>
               </StaggerItem>
             );

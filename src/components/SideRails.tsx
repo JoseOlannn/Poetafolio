@@ -97,14 +97,14 @@ export default function SideRails() {
 
   return (
     <>
-      {/* Lateral izquierdo: Dock social + etiqueta vertical */}
+      {/* Lateral izquierdo limpio sin cápsula pesada */}
       <aside
         aria-label={language === "en" ? "Quick social links" : "Redes sociales"}
-        className="fixed left-3 top-1/2 z-30 hidden w-9 -translate-y-1/2 flex-col items-center gap-3.5 xl:flex 2xl:left-6"
+        className="fixed left-4 top-1/2 z-30 hidden w-8 -translate-y-1/2 flex-col items-center gap-4 xl:flex 2xl:left-7"
       >
-        <span className="h-12 w-px bg-line" aria-hidden />
+        <span className="h-14 w-px bg-line" aria-hidden />
 
-        <div className="flex flex-col items-center gap-2 rounded-full border border-line bg-white/90 p-1.5 shadow-xs backdrop-blur-sm">
+        <div className="flex flex-col items-center gap-3">
           {socials.map((s) => (
             <a
               key={s.label}
@@ -112,10 +112,10 @@ export default function SideRails() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="group relative flex h-7 w-7 items-center justify-center rounded-full text-muted transition-all duration-200 hover:bg-indigo hover:text-white"
+              className="group relative flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:text-indigo"
             >
               <SocialSvg label={s.label} />
-              <span className="pointer-events-none absolute left-9 whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-0.5 font-mono text-[10px] font-medium text-ink opacity-0 shadow-sm transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100">
+              <span className="pointer-events-none absolute left-8 whitespace-nowrap font-mono text-[10px] font-medium text-ink opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100">
                 {s.label}
               </span>
             </a>
@@ -124,23 +124,23 @@ export default function SideRails() {
 
         <span className="h-8 w-px bg-line" aria-hidden />
 
-        <span className="[writing-mode:vertical-rl] rotate-180 select-none font-mono text-[10px] font-medium tracking-[0.22em] text-muted/80">
-          JOSE_OLAN.DEV · MX
+        <span className="[writing-mode:vertical-rl] rotate-180 select-none font-mono text-[10px] tracking-[0.22em] text-muted/75">
+          JOSE_OLAN.DEV
         </span>
 
-        <span className="h-12 w-px bg-line" aria-hidden />
+        <span className="h-14 w-px bg-line" aria-hidden />
       </aside>
 
-      {/* Lateral derecho: Índice vertical de capítulos + progreso de scroll */}
+      {/* Lateral derecho limpio con acentos esmeralda/índigo */}
       <aside
         aria-label={language === "en" ? "Section navigation" : "Navegación por secciones"}
-        className="fixed right-3 top-1/2 z-30 hidden w-9 -translate-y-1/2 flex-col items-center gap-3 xl:flex 2xl:right-6"
+        className="fixed right-4 top-1/2 z-30 hidden w-8 -translate-y-1/2 flex-col items-center gap-3 xl:flex 2xl:right-7"
       >
         <span className="font-mono text-[10px] font-bold text-indigo">
           {displayIdx}/{totalIdx}
         </span>
 
-        <div className="relative flex flex-col items-center gap-2.5 rounded-full border border-line bg-white/90 px-2 py-3 shadow-xs backdrop-blur-sm">
+        <div className="flex flex-col items-center gap-2.5 py-1">
           {chapters.map((c) => {
             const active = c.id === activeId;
             return (
@@ -157,7 +157,7 @@ export default function SideRails() {
                       : "h-1.5 w-1.5 bg-muted/40 group-hover:scale-125 group-hover:bg-indigo"
                   }`}
                 />
-                <span className="pointer-events-none absolute right-6 flex items-center gap-1.5 whitespace-nowrap rounded-full border border-line bg-white px-2.5 py-1 font-mono text-[10px] font-medium text-ink opacity-0 shadow-sm transition-all duration-200 group-hover:-translate-x-1 group-hover:opacity-100">
+                <span className="pointer-events-none absolute right-5 flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] font-medium text-ink opacity-0 transition-all duration-200 group-hover:-translate-x-1 group-hover:opacity-100">
                   <span className="text-indigo">{c.index}</span>
                   <span>{c.label}</span>
                 </span>
@@ -166,7 +166,6 @@ export default function SideRails() {
           })}
         </div>
 
-        {/* Barra de progreso vertical */}
         <div className="relative h-14 w-[2px] overflow-hidden rounded-full bg-line" aria-hidden>
           <motion.div
             className="h-full w-full origin-top bg-gradient-to-b from-emerald via-indigo to-canary"

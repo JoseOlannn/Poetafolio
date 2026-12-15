@@ -2,14 +2,8 @@
 
 import SectionHeading from "./SectionHeading";
 import { Reveal } from "./SignatureLine";
-import { SpotlightCard } from "./MotionPrimitives";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
-
-const HIGHLIGHTS = {
-  es: ["Full Stack & APIs", "Data / ML / AI", "Cloud & DevOps"],
-  en: ["Full Stack & APIs", "Data / ML / AI", "Cloud & DevOps"],
-};
 
 const METRICS = {
   es: [
@@ -26,7 +20,6 @@ const METRICS = {
 
 export default function About() {
   const { language } = useLanguage();
-  const highlights = HIGHLIGHTS[language];
   const metrics = METRICS[language];
 
   return (
@@ -38,7 +31,7 @@ export default function About() {
           title={language === "en" ? "Code as a living space" : "Código como un espacio habitable"}
         />
 
-        <div className="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-12">
+        <div className="mt-12 grid gap-10 lg:mt-14 lg:grid-cols-[1.2fr_1fr] lg:items-start lg:gap-14">
           <Reveal delay={0.05}>
             <div className="space-y-5 text-base leading-relaxed text-muted sm:text-lg">
               {language === "en" ? (
@@ -53,7 +46,7 @@ export default function About() {
                   </p>
                   <p>
                     I combine <span className="font-medium text-ink">software engineering, data and user experience</span> to transform real problems and ideas into{" "}
-                    <span className="rounded bg-canary/65 px-1.5 py-0.5 font-medium text-ink">maintainable, scalable and results-oriented</span> technological solutions.
+                    <span className="rounded bg-canary/70 px-1.5 py-0.5 font-medium text-ink">maintainable, scalable and results-oriented</span> technological solutions.
                   </p>
                 </>
               ) : (
@@ -68,83 +61,56 @@ export default function About() {
                   </p>
                   <p>
                     Combino <span className="font-medium text-ink">ingeniería de software, datos y experiencia de usuario</span> para transformar ideas y problemas reales en soluciones tecnológicas{" "}
-                    <span className="rounded bg-canary/65 px-1.5 py-0.5 font-medium text-ink">mantenibles, escalables y orientadas a resultados</span>.
+                    <span className="rounded bg-canary/70 px-1.5 py-0.5 font-medium text-ink">mantenibles, escalables y orientadas a resultados</span>.
                   </p>
                 </>
               )}
             </div>
           </Reveal>
 
-          <Reveal delay={0.14} className="space-y-4">
-            <motion.div
-              whileHover={{ y: -3 }}
-              transition={{ type: "spring", stiffness: 300, damping: 22 }}
-              className="relative"
-            >
-              <SpotlightCard className="rounded-2xl border border-line bg-white p-6 shadow-[0_16px_40px_-20px_rgba(17,19,26,0.12)] sm:p-8">
+          {/* Cita abierta con barra vertical e insignia esmeralda (sin caja cerrada) */}
+          <Reveal delay={0.14}>
+            <blockquote className="border-l-2 border-indigo pl-6 py-2">
+              <span
+                aria-hidden
+                className="mb-3 inline-flex h-8 w-8 items-center justify-center rounded-full bg-emerald font-display text-lg font-bold text-ink"
+              >
+                “
+              </span>
+              <p className="font-display text-xl font-semibold leading-relaxed text-ink sm:text-2xl">
+                {language === "en" ? (
+                  <>
+                    I don&apos;t just develop applications; I build tools that{" "}
+                    <span className="text-indigo">turn ideas into solutions</span>.
+                  </>
+                ) : (
+                  <>
+                    No desarrollo únicamente aplicaciones; construyo herramientas que{" "}
+                    <span className="text-indigo">convierten ideas en soluciones</span>.
+                  </>
+                )}
+              </p>
+              <footer className="mt-6 flex items-center gap-3">
                 <motion.span
                   aria-hidden
-                  initial={{ scale: 0, rotate: -12 }}
-                  whileInView={{ scale: 1, rotate: 0 }}
+                  initial={{ scaleX: 0 }}
+                  whileInView={{ scaleX: 1 }}
                   viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 260, damping: 18, delay: 0.2 }}
-                  className="mb-4 inline-flex h-9 w-9 items-center justify-center rounded-full bg-emerald font-display text-xl font-bold text-ink"
-                >
-                  “
-                </motion.span>
-                <p className="font-display text-xl font-semibold leading-relaxed text-ink">
-                  {language === "en" ? (
-                    <>
-                      I don&apos;t just develop applications; I build tools that{" "}
-                      <span className="text-indigo">turn ideas into solutions</span>.
-                    </>
-                  ) : (
-                    <>
-                      No desarrollo únicamente aplicaciones; construyo herramientas que{" "}
-                      <span className="text-indigo">convierten ideas en soluciones</span>.
-                    </>
-                  )}
-                </p>
-                <footer className="mt-6 flex items-center gap-3">
-                  <motion.span
-                    aria-hidden
-                    initial={{ scaleX: 0 }}
-                    whileInView={{ scaleX: 1 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.6, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
-                    style={{ originX: 0 }}
-                    className="h-0.5 w-8 rounded-full bg-indigo"
-                  />
-                  <span className="font-mono text-xs uppercase tracking-wider text-muted">jose_olan</span>
-                </footer>
-              </SpotlightCard>
-            </motion.div>
-
-            <div className="flex flex-wrap gap-2">
-              {highlights.map((item, idx) => (
-                <span
-                  key={item}
-                  className="inline-flex items-center gap-2 rounded-full border border-line bg-white px-3.5 py-1.5 font-mono text-xs text-ink"
-                >
-                  <span
-                    className="h-2 w-2 rounded-full"
-                    style={{ backgroundColor: idx === 0 ? "#4f1bf7" : idx === 1 ? "#00d67d" : "#ffe44d" }}
-                  />
-                  {item}
-                </span>
-              ))}
-            </div>
+                  transition={{ duration: 0.6, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                  style={{ originX: 0 }}
+                  className="h-0.5 w-8 rounded-full bg-indigo"
+                />
+                <span className="font-mono text-xs uppercase tracking-wider text-muted">jose_olan</span>
+              </footer>
+            </blockquote>
           </Reveal>
         </div>
 
-        {/* Tira Bento de métricas rápidas */}
+        {/* Tira abierta de métricas con insignias vibrantes y divisores 1px */}
         <Reveal delay={0.18}>
-          <div className="mt-10 grid gap-4 sm:grid-cols-3 md:mt-12">
+          <div className="mt-14 grid divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 md:mt-16">
             {metrics.map((m) => (
-              <SpotlightCard
-                key={m.label}
-                className="flex items-center gap-4 rounded-2xl border border-line bg-white p-5 shadow-xs transition-all duration-300 hover:-translate-y-0.5 hover:border-indigo/30"
-              >
+              <div key={m.label} className="flex items-center gap-4 py-6 sm:px-6 first:sm:pl-0 last:sm:pr-0">
                 <span
                   className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl font-display text-lg font-bold"
                   style={{
@@ -158,7 +124,7 @@ export default function About() {
                   <p className="font-display text-sm font-bold text-ink">{m.label}</p>
                   <p className="truncate font-mono text-xs text-muted">{m.detail}</p>
                 </div>
-              </SpotlightCard>
+              </div>
             ))}
           </div>
         </Reveal>

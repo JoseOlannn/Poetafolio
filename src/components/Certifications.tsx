@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import SectionHeading from "./SectionHeading";
 import { Reveal, Stagger, StaggerItem } from "./SignatureLine";
 import { Magnetic, SpotlightCard } from "./MotionPrimitives";
@@ -30,24 +30,46 @@ const badges = [
 
 export default function Certifications() {
   const { language } = useLanguage();
-  const [selectedCert, setSelectedCert] = useState<{ title: string; link: string } | null>(null);
+  const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
+  const [pdfLoaded, setPdfLoaded] = useState(false);
   const [carouselPaused, setCarouselPaused] = useState(false);
 
+  const openCert = useCallback((idx: number) => {
+    setPdfLoaded(false);
+    setSelectedIndex(idx);
+  }, []);
+
+  const closeCert = useCallback(() => {
+    setSelectedIndex(null);
+  }, []);
+
+  const navigateCert = useCallback((delta: number) => {
+    setPdfLoaded(false);
+    setSelectedIndex((prev) => {
+      if (prev === null) return null;
+      return (prev + delta + certifications.length) % certifications.length;
+    });
+  }, []);
+
   useEffect(() => {
-    if (!selectedCert) {
+    if (selectedIndex === null) {
       document.body.style.overflow = "";
       return;
     }
     document.body.style.overflow = "hidden";
     const onKeyDown = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedCert(null);
+      if (e.key === "Escape") closeCert();
+      if (e.key === "ArrowLeft") navigateCert(-1);
+      if (e.key === "ArrowRight") navigateCert(1);
     };
     window.addEventListener("keydown", onKeyDown);
     return () => {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKeyDown);
     };
-  }, [selectedCert]);
+  }, [selectedIndex, closeCert, navigateCert]);
+
+  const activeCert = selectedIndex !== null ? certifications[selectedIndex] : null;
 
   return (
     <section id="certificaciones" className="scroll-mt-24 px-5 py-16 sm:px-6 md:py-28 md:px-10">
@@ -70,11 +92,11 @@ export default function Certifications() {
             </h3>
           </Reveal>
           <Stagger className="grid gap-4 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5" stagger={0.07}>
-            {certifications.map((cert) => (
+            {certifications.map((cert, idx) => (
               <StaggerItem key={cert.title} className="h-full">
                 <motion.button
                   type="button"
-                  onClick={() => setSelectedCert({ title: cert.title, link: cert.link })}
+                  onClick={() => openCert(idx)}
                   whileHover={{ y: -4 }}
                   whileTap={{ scale: 0.98 }}
                   transition={{ type: "spring", stiffness: 300, damping: 22 }}
@@ -204,8 +226,9 @@ export default function Certifications() {
         </Reveal>
       </div>
 
+      {/* Lightbox limpio estilo galería para visualizar PDFs */}
       <AnimatePresence>
-        {selectedCert && (
+        {activeCert && selectedIndex !== null && (
           <motion.div
             role="dialog"
             aria-modal="true"
@@ -213,43 +236,75 @@ export default function Certifications() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/60 p-3 backdrop-blur-sm sm:p-8"
-            onClick={() => setSelectedCert(null)}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-ink/80 p-2 backdrop-blur-md sm:p-6"
+            onClick={closeCert}
           >
             <motion.div
-              initial={{ scale: 0.96, opacity: 0, y: 16 }}
+              initial={{ scale: 0.97, opacity: 0, y: 14 }}
               animate={{ scale: 1, opacity: 1, y: 0 }}
-              exit={{ scale: 0.96, opacity: 0, y: 16 }}
+              exit={{ scale: 0.97, opacity: 0, y: 14 }}
+              transition={{ type: "spring", stiffness: 320, damping: 28 }}
               onClick={(e) => e.stopPropagation()}
-              className="relative flex h-[85vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-line bg-white shadow-2xl"
+              className="relative flex h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl border border-white/10 bg-[#14161d] text-white shadow-[0_32px_90px_-20px_rgba(0,0,0,0.75)]"
             >
-              <div className="flex flex-wrap items-center justify-between gap-3 border-b border-line px-4 py-3.5 sm:px-6 sm:py-4">
-                <div className="min-w-0 flex-1">
-                  <h3 id="cert-modal-title" className="truncate font-display text-sm font-bold text-ink sm:text-base">
-                    {selectedCert.title}
-                  </h3>
-                  <p className="font-mono text-[11px] text-muted">
-                    {language === "en" ? "Certificate Viewer" : "Visor de Certificado"}
-                  </p>
+              {/* Header minimalista de 1 fila */}
+              <div className="flex items-center justify-between gap-3 border-b border-white/10 px-4 py-3 sm:px-6">
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  <div
+                    className={`relative h-8 w-8 shrink-0 overflow-hidden rounded-lg border border-white/15 ${
+                      activeCert.vendor === "Oracle" ? "bg-black" : "bg-white"
+                    }`}
+                  >
+                    <Image
+                      src={activeCert.image}
+                      alt={activeCert.title}
+                      fill
+                      className={activeCert.vendor === "Oracle" ? "object-cover scale-[1.15]" : "object-contain p-1"}
+                      sizes="32px"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <h3 id="cert-modal-title" className="truncate font-display text-sm font-semibold text-white sm:text-base">
+                      {activeCert.title}
+                    </h3>
+                    <p className="font-mono text-[11px] text-white/55">
+                      {activeCert.vendor} · 0{selectedIndex + 1} / 0{certifications.length}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="flex items-center gap-2">
                   <a
-                    href={selectedCert.link}
+                    href={activeCert.link}
+                    download
+                    className="inline-flex min-h-[34px] items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3 py-1 font-mono text-[11px] font-medium text-white/90 transition-colors hover:bg-white/15"
+                  >
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+                      <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                      <polyline points="7 10 12 15 17 10" />
+                      <line x1="12" y1="15" x2="12" y2="3" />
+                    </svg>
+                    <span className="hidden sm:inline">
+                      {language === "en" ? "Download" : "Descargar"}
+                    </span>
+                  </a>
+
+                  <a
+                    href={activeCert.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex min-h-[38px] items-center gap-1.5 rounded-full bg-indigo px-3.5 py-1.5 font-mono text-xs font-medium text-white transition-colors hover:bg-ink"
+                    className="inline-flex min-h-[34px] items-center gap-1 rounded-full bg-white px-3.5 py-1 font-mono text-[11px] font-semibold text-ink transition-colors hover:bg-emerald"
                   >
-                    {language === "en" ? "Open PDF" : "Abrir PDF"} ↗
+                    {language === "en" ? "Open" : "Abrir"} ↗
                   </a>
 
                   <button
                     type="button"
-                    onClick={() => setSelectedCert(null)}
-                    className="flex h-9 w-9 items-center justify-center rounded-full bg-paper-2 text-muted transition-colors hover:bg-ink hover:text-white"
+                    onClick={closeCert}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/15 bg-white/5 text-white/75 transition-colors hover:bg-white/15 hover:text-white"
                     aria-label={language === "en" ? "Close modal" : "Cerrar modal"}
                   >
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <line x1="18" y1="6" x2="6" y2="18" />
                       <line x1="6" y1="6" x2="18" y2="18" />
                     </svg>
@@ -257,12 +312,83 @@ export default function Certifications() {
                 </div>
               </div>
 
-              <div className="flex-1 bg-paper-2">
+              {/* Escenario limpio del documento PDF */}
+              <div className="relative flex-1 min-h-0 bg-[#1e2028]">
+                {!pdfLoaded && (
+                  <div className="absolute inset-0 z-10 flex flex-col items-center justify-center gap-3 bg-[#1e2028]">
+                    <span className="h-7 w-7 animate-spin rounded-full border-2 border-white/15 border-t-emerald" />
+                    <span className="font-mono text-xs text-white/60">
+                      {language === "en" ? "Loading document..." : "Cargando documento..."}
+                    </span>
+                  </div>
+                )}
+
                 <iframe
-                  src={`${selectedCert.link}#toolbar=0&navpanes=0&scrollbar=0`}
+                  key={activeCert.link}
+                  src={`${activeCert.link}#view=FitH&toolbar=0&navpanes=0`}
+                  onLoad={() => setPdfLoaded(true)}
                   className="h-full w-full border-none"
-                  title={selectedCert.title}
+                  title={activeCert.title}
                 />
+
+                {/* Flechas laterales discretas en desktop */}
+                <button
+                  type="button"
+                  onClick={() => navigateCert(-1)}
+                  aria-label={language === "en" ? "Previous certificate" : "Certificado anterior"}
+                  className="hidden sm:flex absolute left-3 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#14161d]/80 text-white/80 backdrop-blur-sm transition-all hover:bg-white hover:text-ink"
+                >
+                  ‹
+                </button>
+                <button
+                  type="button"
+                  onClick={() => navigateCert(1)}
+                  aria-label={language === "en" ? "Next certificate" : "Siguiente certificado"}
+                  className="hidden sm:flex absolute right-3 top-1/2 -translate-y-1/2 h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-[#14161d]/80 text-white/80 backdrop-blur-sm transition-all hover:bg-white hover:text-ink"
+                >
+                  ›
+                </button>
+              </div>
+
+              {/* Barra inferior compacta para cambiar entre los 5 PDFs */}
+              <div className="flex items-center gap-2 border-t border-white/10 bg-[#14161d] px-4 py-2.5 sm:px-6">
+                <button
+                  type="button"
+                  onClick={() => navigateCert(-1)}
+                  aria-label={language === "en" ? "Previous" : "Anterior"}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs text-white/75 hover:bg-white/10 sm:hidden"
+                >
+                  ←
+                </button>
+
+                <div className="no-scrollbar flex flex-1 items-center gap-1.5 overflow-x-auto sm:justify-center">
+                  {certifications.map((c, idx) => {
+                    const isCurrent = idx === selectedIndex;
+                    return (
+                      <button
+                        key={c.title}
+                        type="button"
+                        onClick={() => openCert(idx)}
+                        className={`shrink-0 rounded-full px-3 py-1 font-mono text-[11px] transition-colors ${
+                          isCurrent
+                            ? "bg-white font-semibold text-ink"
+                            : "text-white/60 hover:bg-white/10 hover:text-white"
+                        }`}
+                      >
+                        {c.title}
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => navigateCert(1)}
+                  aria-label={language === "en" ? "Next" : "Siguiente"}
+                  className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-white/15 text-xs text-white/75 hover:bg-white/10 sm:hidden"
+                >
+                  →
+                </button>
               </div>
             </motion.div>
           </motion.div>

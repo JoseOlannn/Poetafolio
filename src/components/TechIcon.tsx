@@ -404,6 +404,34 @@ const ICONS: Record<string, IconRenderer> = {
         <rect x="13" y="13" width="7" height="7" rx="1" fill="#FFB900" />
       </>
     ),
+  vercel: (cls) =>
+    svgWrap(
+      cls,
+      "#11131A",
+      <>
+        <polygon points="12,4 21,19.5 3,19.5" fill="currentColor" />
+      </>
+    ),
+  "red hat": (cls) =>
+    svgWrap(
+      cls,
+      "#EE0000",
+      <>
+        <path
+          d="M15.8 11.8c1 0 2.5-.2 2.5-1.4 0-.1 0-.3-.1-.4l-.6-2.5c-.2-.7-.4-1.1-1.6-1.7-1-.5-3-1.3-3.6-1.3-.6 0-.8.7-1.4.7-.6 0-1.1-.5-1.7-.5-.6 0-1 .4-1.3 1.2l-.7 2.1v.3c0 1.4 4.2 3.5 8.5 3.5Zm3.5.7c.1.7.1 1 .1 1.3 0 1.7-1.9 2.7-4.5 2.7-5.8 0-10.9-3.4-10.9-5.6 0-.4.1-.8.3-1.2-1.8.1-3.3.5-3.3 2 0 2.4 5.7 5.8 11.7 5.8 4.4 0 6.8-1.9 6.8-3.5 0-.8-.1-1.2-.2-1.5Z"
+          fill="currentColor"
+        />
+      </>
+    ),
+  sre: (cls) =>
+    svgWrap(
+      cls,
+      "#008A52",
+      <>
+        <path d="M12 3 4.5 6.2v5.4c0 4.6 3.2 8.8 7.5 9.9 4.3-1.1 7.5-5.3 7.5-9.9V6.2L12 3Z" stroke="currentColor" strokeWidth="1.8" fill="rgba(0,214,125,0.14)" />
+        <path d="M7.5 12h2.2l1.4-2.8 1.8 5.2 1.4-2.4h2.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
 };
 
 function renderGenericCategory(key: string, cls: string): ReactNode {
@@ -414,6 +442,7 @@ function renderGenericCategory(key: string, cls: string): ReactNode {
     key.includes("asistente ia") ||
     key.includes("ai assistant") ||
     key.includes("ai-assisted") ||
+    key.includes("generativ") ||
     key === "ml"
   ) {
     return svgWrap(

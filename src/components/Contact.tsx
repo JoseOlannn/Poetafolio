@@ -6,6 +6,7 @@ import { Reveal, Stagger, StaggerItem } from "./SignatureLine";
 import { Magnetic } from "./MotionPrimitives";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { WavingMascot } from "./EditorialMascots";
 
 const EMAIL_ADDRESS = "olanj3531@gmail.com";
 
@@ -58,6 +59,9 @@ export default function Contact() {
     <section id="contacto" className="scroll-mt-24 border-t border-line px-5 py-20 sm:px-6 md:py-32 md:px-10">
       <div className="mx-auto max-w-4xl text-center">
         <Reveal>
+          <div className="mb-6 flex justify-center">
+            <WavingMascot />
+          </div>
           <p className="eyebrow flex items-center justify-center gap-2">
             <span className="font-semibold text-indigo">{"//"}</span> 09 · {language === "en" ? "Contact" : "Contacto"}
           </p>

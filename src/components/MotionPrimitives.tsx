@@ -77,8 +77,6 @@ export function TiltCard({
     const rect = ref.current.getBoundingClientRect();
     mx.set((e.clientX - rect.left) / rect.width - 0.5);
     my.set((e.clientY - rect.top) / rect.height - 0.5);
-    ref.current.style.setProperty("--sx", `${e.clientX - rect.left}px`);
-    ref.current.style.setProperty("--sy", `${e.clientY - rect.top}px`);
   };
 
   const handleMouseLeave = () => {
@@ -92,20 +90,10 @@ export function TiltCard({
         ref={ref}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        style={reduce ? undefined : { rotateX, rotateY, transformStyle: "preserve-3d" }}
-        className="group/tilt relative h-full w-full"
+        style={reduce ? undefined : { rotateX, rotateY }}
+        className="relative h-full w-full"
       >
         {children}
-        {!reduce && (
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover/tilt:opacity-100"
-            style={{
-              background:
-                "radial-gradient(320px circle at var(--sx, 50%) var(--sy, 50%), rgba(0, 214, 125, 0.12), transparent 65%)",
-            }}
-          />
-        )}
       </motion.div>
     </div>
   );

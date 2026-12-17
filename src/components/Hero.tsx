@@ -268,18 +268,17 @@ export default function Hero() {
             className="absolute inset-0 mx-auto max-w-[400px] translate-x-3 translate-y-3 rounded-2xl border-2 border-emerald/70 bg-emerald/10"
           />
 
-          <TiltCard className="relative mx-auto w-full max-w-[400px] rounded-2xl" maxTilt={4}>
+          <TiltCard className="relative mx-auto w-full max-w-[400px] rounded-2xl" maxTilt={3}>
             <div className="overflow-hidden rounded-2xl bg-white shadow-[0_28px_72px_-28px_rgba(17,19,26,0.28)] ring-1 ring-ink/8">
-              <div className="group relative aspect-[4/4.2] w-full overflow-hidden">
+              <div className="group relative aspect-[4/4.2] w-full overflow-hidden bg-white">
                 <Image
                   src="/images/Jose_Olan.jpeg"
                   alt="Jose Olan"
                   fill
                   priority
                   sizes="400px"
-                  className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                 />
-                <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/70 to-transparent opacity-60" />
               </div>
 
               <div className="flex items-center justify-between border-t border-line bg-white px-5 py-3.5 font-mono text-[11px] text-muted">

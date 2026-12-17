@@ -432,6 +432,117 @@ const ICONS: Record<string, IconRenderer> = {
         <path d="M7.5 12h2.2l1.4-2.8 1.8 5.2 1.4-2.4h2.2" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
       </>
     ),
+  fastapi: (cls) =>
+    svgWrap(
+      cls,
+      "#009688",
+      <>
+        <circle cx="12" cy="12" r="9.2" fill="currentColor" />
+        <path d="m13 6.2-5 6.6h3.8L11 17.8l5-6.6h-3.8l.8-5Z" fill="#fff" />
+      </>
+    ),
+  xgboost: (cls) =>
+    svgWrap(
+      cls,
+      "#EA580C",
+      <>
+        <path d="M5 17 10 9l4 4 5-7" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" strokeLinejoin="round" />
+        <circle cx="19" cy="6" r="1.8" fill="#00D67D" />
+      </>
+    ),
+  shap: (cls) =>
+    svgWrap(
+      cls,
+      "#4F1BF7",
+      <>
+        <rect x="4" y="6" width="9" height="2.6" rx="1.3" fill="#4F1BF7" />
+        <rect x="9" y="10.7" width="11" height="2.6" rx="1.3" fill="#00D67D" />
+        <rect x="6" y="15.4" width="7" height="2.6" rx="1.3" fill="#EA580C" />
+      </>
+    ),
+  streamlit: (cls) =>
+    svgWrap(
+      cls,
+      "#FF4B4B",
+      <>
+        <path d="M12 4.5 3.5 9.5 12 19.5l8.5-10L12 4.5Z" fill="rgba(255,75,75,0.18)" stroke="currentColor" strokeWidth="1.8" strokeLinejoin="round" />
+        <path d="M3.5 9.5h17" stroke="currentColor" strokeWidth="1.5" />
+      </>
+    ),
+  postgis: (cls) =>
+    svgWrap(
+      cls,
+      "#4169E1",
+      <>
+        <path d="M12 21s6-5.2 6-10.2a6 6 0 1 0-12 0C6 15.8 12 21 12 21Z" stroke="currentColor" strokeWidth="1.8" fill="rgba(65,105,225,0.14)" />
+        <circle cx="12" cy="10.8" r="2.1" fill="currentColor" />
+      </>
+    ),
+  redis: (cls) =>
+    svgWrap(
+      cls,
+      "#DC2626",
+      <>
+        <ellipse cx="12" cy="7.5" rx="7.5" ry="2.6" fill="rgba(220,38,38,0.18)" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M4.5 12c0 1.4 3.4 2.6 7.5 2.6s7.5-1.2 7.5-2.6M4.5 16.2c0 1.4 3.4 2.6 7.5 2.6s7.5-1.2 7.5-2.6" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </>
+    ),
+  langgraph: (cls) =>
+    svgWrap(
+      cls,
+      "#4F1BF7",
+      <>
+        <circle cx="6.5" cy="7.5" r="2.3" fill="currentColor" />
+        <circle cx="17.5" cy="7.5" r="2.3" fill="#00D67D" />
+        <circle cx="12" cy="17" r="2.3" fill="currentColor" />
+        <path d="M8.8 7.5h6.4M7.7 9.5l3.2 5.4M16.3 9.5l-3.2 5.4" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </>
+    ),
+  gemini: (cls) =>
+    svgWrap(
+      cls,
+      "#4285F4",
+      <>
+        <path d="M12 2.5C12.7 8 16 11.3 21.5 12 16 12.7 12.7 16 12 21.5 11.3 16 8 12.7 2.5 12 8 11.3 11.3 8 12 2.5Z" fill="currentColor" />
+      </>
+    ),
+  mcp: (cls) =>
+    svgWrap(
+      cls,
+      "#11131A",
+      <>
+        <rect x="4" y="4" width="6.5" height="6.5" rx="1.5" stroke="currentColor" strokeWidth="1.8" />
+        <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5" stroke="#00D67D" strokeWidth="1.8" />
+        <path d="M10.5 7.2h3.2a2.5 2.5 0 0 1 2.5 2.5v3.8" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </>
+    ),
+  discord: (cls) =>
+    svgWrap(
+      cls,
+      "#5865F2",
+      <>
+        <path d="M18.6 6.3A13.5 13.5 0 0 0 15.2 5l-.4.8a12 12 0 0 0-5.6 0L8.8 5a13.5 13.5 0 0 0-3.4 1.3C3.3 9.6 2.7 12.8 3 16a13.8 13.8 0 0 0 4.2 2.1l.9-1.4a8.8 8.8 0 0 1-1.4-.7l.3-.3a9.8 9.8 0 0 0 10 0l.3.3c-.4.3-.9.5-1.4.7l.9 1.4A13.8 13.8 0 0 0 21 16c.3-3.7-.6-6.9-2.4-9.7ZM9.4 14c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Zm5.2 0c-.8 0-1.4-.7-1.4-1.6s.6-1.6 1.4-1.6 1.4.7 1.4 1.6-.6 1.6-1.4 1.6Z" fill="currentColor" />
+      </>
+    ),
+  openai: (cls) =>
+    svgWrap(
+      cls,
+      "#11131A",
+      <>
+        <circle cx="12" cy="12" r="7.5" stroke="currentColor" strokeWidth="1.7" strokeDasharray="7 3" />
+        <polygon points="12,7.5 16,10 16,14 12,16.5 8,14 8,10" stroke="currentColor" strokeWidth="1.6" fill="none" />
+      </>
+    ),
+  "monte carlo": (cls) =>
+    svgWrap(
+      cls,
+      "#008A52",
+      <>
+        <path d="M4 18V6M4 18h16" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+        <path d="M6.5 15.5c2-6 3.5-8.5 5.5-8.5s3.5 2.5 5.5 8.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+        <circle cx="12" cy="7" r="1.5" fill="#4F1BF7" />
+      </>
+    ),
 };
 
 function renderGenericCategory(key: string, cls: string): ReactNode {

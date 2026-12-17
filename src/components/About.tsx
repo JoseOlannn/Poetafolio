@@ -4,15 +4,16 @@ import SectionHeading from "./SectionHeading";
 import { Reveal } from "./SignatureLine";
 import { motion } from "framer-motion";
 import { useLanguage } from "@/context/LanguageContext";
+import { TeamPicnicScene } from "./EditorialMascots";
 
 const METRICS = {
   es: [
-    { value: "6+", label: "Productos reales", detail: "ERP, ML, SaaS & Mobile", accent: "#4f1bf7" },
+    { value: "9+", label: "Productos reales", detail: "ERP, Civic, ML, DevTools & Mobile", accent: "#4f1bf7" },
     { value: "49+", label: "Insignias técnicas", detail: "Certificaciones & Credly", accent: "#00d67d" },
     { value: "4", label: "Nubes principales", detail: "AWS · Azure · GCP · OCI", accent: "#ffe44d" },
   ],
   en: [
-    { value: "6+", label: "Real products", detail: "ERP, ML, SaaS & Mobile", accent: "#4f1bf7" },
+    { value: "9+", label: "Real products", detail: "ERP, Civic, ML, DevTools & Mobile", accent: "#4f1bf7" },
     { value: "49+", label: "Technical badges", detail: "Certifications & Credly", accent: "#00d67d" },
     { value: "4", label: "Major clouds", detail: "AWS · Azure · GCP · OCI", accent: "#ffe44d" },
   ],
@@ -103,6 +104,10 @@ export default function About() {
                 <span className="font-mono text-xs uppercase tracking-wider text-muted">jose_olan</span>
               </footer>
             </blockquote>
+
+            <div className="mt-7 flex justify-center lg:justify-start">
+              <TeamPicnicScene />
+            </div>
           </Reveal>
         </div>
 

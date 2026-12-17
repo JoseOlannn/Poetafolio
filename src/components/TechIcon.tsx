@@ -543,6 +543,216 @@ const ICONS: Record<string, IconRenderer> = {
         <circle cx="12" cy="7" r="1.5" fill="#4F1BF7" />
       </>
     ),
+  "microsoft fabric": (cls) =>
+    svgWrap(
+      cls,
+      "#008A52",
+      <>
+        <path d="M6 17c0-5 2.5-9.5 9.5-10.5l2.5 3.8C13.5 11.2 12 14 12 18H6Z" fill="#00D67D" />
+        <path d="M9 12c0-4 2.5-7 7.5-7.8l1.8 3.2C14.8 8 13.5 10 13.5 12H9Z" fill="#008A52" />
+      </>
+    ),
+  kubernetes: (cls) =>
+    svgWrap(
+      cls,
+      "#326CE5",
+      <>
+        <polygon points="12,2.8 19.5,7 19.5,17 12,21.2 4.5,17 4.5,7" stroke="currentColor" strokeWidth="1.7" fill="rgba(50,108,229,0.12)" />
+        <circle cx="12" cy="12" r="2.8" stroke="currentColor" strokeWidth="1.6" />
+        <path d="M12 5.5v3.7M12 14.8v3.7M6.8 9l3.2 1.8M14 13.2l3.2 1.8M17.2 9L14 10.8M10 13.2 6.8 15" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
+      </>
+    ),
+  terraform: (cls) =>
+    svgWrap(
+      cls,
+      "#7B42BC",
+      <>
+        <polygon points="4,4.5 10,8 10,14 4,10.5" fill="currentColor" />
+        <polygon points="11.5,8.5 17.5,12 17.5,18 11.5,14.5" fill="#4F1BF7" />
+        <polygon points="11.5,1.5 17.5,5 17.5,10.5 11.5,7" fill="currentColor" fillOpacity="0.65" />
+      </>
+    ),
+  "github actions": (cls) =>
+    svgWrap(
+      cls,
+      "#2088FF",
+      <>
+        <circle cx="8" cy="8" r="3" stroke="currentColor" strokeWidth="1.8" />
+        <circle cx="16.5" cy="16" r="3" stroke="#00D67D" strokeWidth="1.8" />
+        <path d="M10.8 8h3.5a2.2 2.2 0 0 1 2.2 2.2v2.8" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </>
+    ),
+  n8n: (cls) =>
+    svgWrap(
+      cls,
+      "#EA4B71",
+      <>
+        <circle cx="5.5" cy="12" r="2.3" fill="currentColor" />
+        <circle cx="12" cy="7.5" r="2.3" fill="#4F1BF7" />
+        <circle cx="18.5" cy="16.5" r="2.3" fill="#00D67D" />
+        <path d="M7.8 12h2c1.2 0 1.4-4.5 2.2-4.5m2.3 0h.7c1.6 0 1.2 9 3.5 9" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
+      </>
+    ),
+  "aws s3": (cls) =>
+    svgWrap(
+      cls,
+      "#E25444",
+      <>
+        <path d="M6 7.5 12 4.5l6 3-1.4 10.2-4.6 2-4.6-2L6 7.5Z" stroke="currentColor" strokeWidth="1.7" fill="rgba(226,84,68,0.14)" strokeLinejoin="round" />
+        <ellipse cx="12" cy="7.8" rx="5.5" ry="2" stroke="currentColor" strokeWidth="1.5" />
+      </>
+    ),
+  "aws lambda": (cls) =>
+    svgWrap(
+      cls,
+      "#FF9900",
+      <>
+        <rect x="3.5" y="3.5" width="17" height="17" rx="3.5" stroke="currentColor" strokeWidth="1.7" fill="rgba(255,153,0,0.12)" />
+        <path d="M8.5 7.5h2.2l4.3 9h-2l-1.9-4.1L9.2 16.5H7.3l2.9-5.8-1.7-3.2Z" fill="currentColor" />
+      </>
+    ),
+  html5: (cls) =>
+    svgWrap(
+      cls,
+      "#E34F26",
+      <>
+        <polygon points="4.5,3.5 19.5,3.5 18,18.2 12,20.5 6,18.2" stroke="currentColor" strokeWidth="1.7" fill="rgba(227,79,38,0.12)" strokeLinejoin="round" />
+        <path d="M8.5 8h7l-.3 2.8H9l.2 2.5h5.6l-.4 3.4-2.4.8-2.4-.8" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  css3: (cls) =>
+    svgWrap(
+      cls,
+      "#1572B6",
+      <>
+        <polygon points="4.5,3.5 19.5,3.5 18,18.2 12,20.5 6,18.2" stroke="currentColor" strokeWidth="1.7" fill="rgba(21,114,182,0.12)" strokeLinejoin="round" />
+        <path d="M8.5 8h7l-.3 3.2H9.5m5.6 0-.4 4.2-2.7.9-2.7-.9" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  figma: (cls) =>
+    svgWrap(
+      cls,
+      "#A259FF",
+      <>
+        <path d="M9.5 4h2.5v5H9.5a2.5 2.5 0 0 1 0-5Zm2.5 0h2.5a2.5 2.5 0 0 1 0 5H12V4Z" fill="#F24E1E" />
+        <path d="M9.5 9.5H12v5H9.5a2.5 2.5 0 0 1 0-5Z" fill="#A259FF" />
+        <circle cx="14.5" cy="12" r="2.5" fill="#1ABCFE" />
+        <path d="M9.5 15H12v2.5a2.5 2.5 0 1 1-2.5-2.5Z" fill="#0ACF83" />
+      </>
+    ),
+  postman: (cls) =>
+    svgWrap(
+      cls,
+      "#FF6C37",
+      <>
+        <circle cx="12" cy="12" r="8.5" fill="rgba(255,108,55,0.14)" stroke="currentColor" strokeWidth="1.7" />
+        <path d="m9.5 14.5 5.5-5.5m-1.8 4.2 2.2-2.2" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" />
+      </>
+    ),
+  "swagger / openapi": (cls) =>
+    svgWrap(
+      cls,
+      "#85EA2D",
+      <>
+        <circle cx="12" cy="12" r="8.5" fill="#11131A" />
+        <path d="M9.5 8.5c-1.1 0-1.5.7-1.5 1.8 0 .8-.5 1.4-1.2 1.7.7.3 1.2.9 1.2 1.7 0 1.1.4 1.8 1.5 1.8m5-7c1.1 0 1.5.7 1.5 1.8 0 .8.5 1.4 1.2 1.7-.7.3-1.2.9-1.2 1.7 0 1.1-.4 1.8-1.5 1.8" stroke="#85EA2D" strokeWidth="1.7" strokeLinecap="round" />
+      </>
+    ),
+  sqlalchemy: (cls) =>
+    svgWrap(
+      cls,
+      "#D71F00",
+      <>
+        <ellipse cx="12" cy="6.8" rx="6.5" ry="2.4" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M5.5 6.8v4.8c0 1.3 2.9 2.4 6.5 2.4s6.5-1.1 6.5-2.4V6.8" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M7.5 16.5c2 2 7 2 9 0" stroke="#4F1BF7" strokeWidth="1.8" strokeLinecap="round" />
+      </>
+    ),
+  pydantic: (cls) =>
+    svgWrap(
+      cls,
+      "#E92063",
+      <>
+        <path d="M12 3.5 19 7v5c0 4.2-3 7.3-7 8.5-4-1.2-7-4.3-7-8.5V7l7-3.5Z" stroke="currentColor" strokeWidth="1.7" fill="rgba(233,32,99,0.12)" />
+        <path d="m9 12 2.2 2.2L15.5 10" stroke="currentColor" strokeWidth="1.9" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  "progressive web apps (pwa)": (cls) =>
+    svgWrap(
+      cls,
+      "#5A0FC8",
+      <>
+        <rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" strokeWidth="1.7" />
+        <path d="m8 14 2.2-4.5L12 13l1.8-3.5L16 14" stroke="#00D67D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  pwa: (cls) =>
+    svgWrap(
+      cls,
+      "#5A0FC8",
+      <>
+        <rect x="4" y="5" width="16" height="14" rx="3" stroke="currentColor" strokeWidth="1.7" />
+        <path d="m8 14 2.2-4.5L12 13l1.8-3.5L16 14" stroke="#00D67D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  "docker compose": (cls) =>
+    svgWrap(
+      cls,
+      "#2496ED",
+      <>
+        <rect x="4" y="9" width="4" height="4" rx="0.8" fill="currentColor" />
+        <rect x="9.5" y="9" width="4" height="4" rx="0.8" fill="currentColor" />
+        <rect x="9.5" y="4" width="4" height="4" rx="0.8" fill="#4F1BF7" />
+        <rect x="15" y="9" width="4" height="4" rx="0.8" fill="currentColor" />
+        <path d="M3.5 15.5h17c-.6 2.7-3.2 4-7.5 4-4.8 0-8.5-1.5-9.5-4Z" fill="currentColor" />
+      </>
+    ),
+  "dax & power query": (cls) =>
+    svgWrap(
+      cls,
+      "#B48600",
+      <>
+        <rect x="4.5" y="13" width="3.5" height="6.5" rx="1" fill="#F2C811" />
+        <rect x="10.2" y="9" width="3.5" height="10.5" rx="1" fill="#D99B00" />
+        <rect x="16" y="4.5" width="3.5" height="15" rx="1" fill="#4F1BF7" />
+      </>
+    ),
+  "etl / elt": (cls) =>
+    svgWrap(
+      cls,
+      "#008A52",
+      <>
+        <circle cx="6" cy="12" r="2.2" fill="#4F1BF7" />
+        <circle cx="18" cy="12" r="2.2" fill="#00D67D" />
+        <path d="M8.5 12h7M13.5 9.5 16 12l-2.5 2.5" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  "lakehouse architecture": (cls) =>
+    svgWrap(
+      cls,
+      "#008A52",
+      <>
+        <path d="M4.5 10.5 12 4.5l7.5 6" stroke="#4F1BF7" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+        <ellipse cx="12" cy="14" rx="6.5" ry="2.2" stroke="currentColor" strokeWidth="1.7" />
+        <path d="M5.5 14v3.2c0 1.2 2.9 2.2 6.5 2.2s6.5-1 6.5-2.2V14" stroke="currentColor" strokeWidth="1.7" />
+      </>
+    ),
+  "apis rest": (cls) =>
+    svgWrap(
+      cls,
+      "#4F1BF7",
+      <>
+        <path d="M7.5 8 4 12l3.5 4M16.5 8 20 12l-3.5 4M13.2 6.5l-2.4 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
+  "rest apis": (cls) =>
+    svgWrap(
+      cls,
+      "#4F1BF7",
+      <>
+        <path d="M7.5 8 4 12l3.5 4M16.5 8 20 12l-3.5 4M13.2 6.5l-2.4 11" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      </>
+    ),
 };
 
 function renderGenericCategory(key: string, cls: string): ReactNode {

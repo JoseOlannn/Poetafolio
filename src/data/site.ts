@@ -1,15 +1,17 @@
 export const navLinksData = {
   es: [
-    { label: "Sobre mí", href: "#sobre-mi" },
     { label: "Proyectos", href: "#proyectos" },
+    { label: "Sobre mí", href: "#sobre-mi" },
+    { label: "Experiencia", href: "#trayectoria" },
     { label: "Stack", href: "#stack" },
-    { label: "Infocod", href: "#infocod" },
+    { label: "Credenciales", href: "#certificaciones" },
   ],
   en: [
-    { label: "About me", href: "#sobre-mi" },
     { label: "Projects", href: "#proyectos" },
+    { label: "About", href: "#sobre-mi" },
+    { label: "Experience", href: "#trayectoria" },
     { label: "Stack", href: "#stack" },
-    { label: "Infocod", href: "#infocod" },
+    { label: "Credentials", href: "#certificaciones" },
   ],
 };
 

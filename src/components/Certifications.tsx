@@ -18,8 +18,8 @@ import {
   useMotionValue,
   useSpring,
   useTransform,
-  useReducedMotion,
 } from "framer-motion";
+import { useSafeReducedMotion } from "@/hooks/useSafeReducedMotion";
 import Image from "next/image";
 import { useLanguage } from "@/context/LanguageContext";
 
@@ -46,7 +46,7 @@ function StagePreviewCard({
   const { cert, masterIndex } = entry;
   const isEn = language === "en";
   const isDark = Boolean(cert.featured);
-  const reduced = useReducedMotion();
+  const reduced = useSafeReducedMotion();
 
   const cardRef = useRef<HTMLDivElement>(null);
   const mouseX = useMotionValue(0.5);
@@ -372,7 +372,7 @@ export default function Certifications() {
         {/* Header con mascota graduada + métricas */}
         <div className="flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
           <SectionHeading
-            index="06"
+            index="05"
             label={isEn ? "Certifications & Credentials" : "Certificaciones & Credenciales"}
             title={isEn ? "Interactive Credential Vault" : "Bóveda de Certificaciones"}
             intro={
@@ -385,15 +385,24 @@ export default function Certifications() {
           <Reveal delay={0.1}>
             <div className="flex flex-col items-start gap-4 sm:flex-row sm:items-end">
               <ScholarOwlBadge />
-              <div className="flex flex-wrap items-center gap-2 pb-1">
-                <span className="inline-flex items-center gap-2 rounded-full border border-indigo/25 bg-indigo/8 px-3.5 py-1.5 font-mono text-xs font-semibold text-indigo">
-                  <span className="h-2 w-2 rounded-full bg-indigo" />
-                  {certifications.length} {isEn ? "Certificates" : "Certificados"}
-                </span>
-                <span className="inline-flex items-center gap-2 rounded-full border border-emerald/35 bg-emerald/15 px-3.5 py-1.5 font-mono text-xs font-semibold text-emerald-deep">
-                  <span className="h-2 w-2 rounded-full bg-emerald-deep" />
-                  5 {isEn ? "Issuers" : "Emisores"}
-                </span>
+              <div className="flex flex-col items-start gap-2 pb-1">
+                <div className="flex items-baseline gap-2.5">
+                  <span className="font-display text-4xl font-bold tracking-tight text-indigo sm:text-5xl">
+                    {certifications.length}
+                  </span>
+                  <span className="font-mono text-xs font-bold uppercase tracking-wider text-ink">
+                    {isEn ? "Verified PDFs" : "Certificados"}
+                  </span>
+                </div>
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="inline-flex items-center gap-2 rounded-full border border-emerald/35 bg-emerald/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-deep">
+                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-deep" />
+                    5 {isEn ? "Issuers" : "Emisores"}
+                  </span>
+                  <span className="inline-flex items-center rounded-full border border-line bg-white px-3 py-1 font-mono text-[11px] font-semibold text-ink">
+                    49+ Badges
+                  </span>
+                </div>
               </div>
             </div>
           </Reveal>

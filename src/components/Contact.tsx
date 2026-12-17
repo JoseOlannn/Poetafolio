@@ -2,149 +2,113 @@
 
 import { useState } from "react";
 import { socials } from "@/data/site";
-import { Reveal, Stagger, StaggerItem } from "./SignatureLine";
+import { Reveal } from "./SignatureLine";
 import { Magnetic } from "./MotionPrimitives";
-import { motion } from "framer-motion";
-import { useLanguage } from "@/context/LanguageContext";
 import { WavingMascot } from "./EditorialMascots";
+import { useLanguage } from "@/context/LanguageContext";
 
 const EMAIL_ADDRESS = "olanj3531@gmail.com";
 
-function IconGithub() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
-      <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56v-2c-3.2.7-3.87-1.54-3.87-1.54-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.12 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.2.68.8.56A11.5 11.5 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-    </svg>
-  );
-}
-
-function IconLinkedIn() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden>
-      <path d="M4.98 3.5C4.98 4.6 4.1 5.5 3 5.5S1 4.6 1 3.5 1.9 1.5 3 1.5s1.98.9 1.98 2ZM.5 22.5V9h5v13.5H.5ZM9 9h4.8v1.85h.07c.67-1.2 2.3-2.47 4.73-2.47C24 8.38 24 12 24 15.06V22.5h-5v-6.63c0-1.58-.03-3.62-2.2-3.62-2.2 0-2.54 1.72-2.54 3.5v6.75H9V9Z" />
-    </svg>
-  );
-}
-
-function IconMail() {
-  return (
-    <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="m3 7 9 6 9-6" />
-    </svg>
-  );
-}
-
-function iconFor(label: string) {
-  if (label === "GitHub") return <IconGithub />;
-  if (label === "LinkedIn") return <IconLinkedIn />;
-  return <IconMail />;
-}
-
 export default function Contact() {
   const { language } = useLanguage();
+  const isEn = language === "en";
   const [copied, setCopied] = useState(false);
 
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(EMAIL_ADDRESS);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2200);
+      window.setTimeout(() => setCopied(false), 2400);
     } catch {
       setCopied(false);
     }
   };
 
   return (
-    <section id="contacto" className="scroll-mt-24 border-t border-line px-5 py-20 sm:px-6 md:py-32 md:px-10">
-      <div className="mx-auto max-w-4xl text-center">
-        <Reveal>
-          <div className="mb-6 flex justify-center">
+    <section
+      id="contacto"
+      className="scroll-mt-24 relative overflow-hidden bg-ink px-5 pt-20 pb-12 text-white sm:px-6 md:pt-28 md:pb-14 md:px-10"
+    >
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 82% 40%, rgba(79, 27, 247, 0.24), transparent 60%), radial-gradient(ellipse at 14% 85%, rgba(0, 214, 125, 0.14), transparent 50%)",
+        }}
+      />
+
+      <div className="relative z-10 mx-auto max-w-6xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_0.75fr] lg:gap-10">
+          {/* Left CTA & Links */}
+          <div>
+            <Reveal>
+              <p className="inline-flex items-center gap-2 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-emerald">
+                <span className="h-1.5 w-5 rounded-full bg-emerald" />
+                06 · {isEn ? "Available for projects" : "Disponible para proyectos"}
+              </p>
+
+              <h2 className="mt-5 font-display text-4xl font-bold leading-[0.94] tracking-[-0.05em] text-white sm:text-6xl lg:text-7xl">
+                {isEn ? (
+                  <>
+                    Let&apos;s build <span className="text-emerald">something useful.</span>
+                  </>
+                ) : (
+                  <>
+                    Construyamos <span className="text-emerald">algo útil.</span>
+                  </>
+                )}
+              </h2>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-white/75 sm:text-lg">
+                {isEn
+                  ? "If you have an idea, project or problem that could be solved with software, let's talk."
+                  : "Si tienes una idea, un proyecto o un problema que pueda resolverse con software, hablemos."}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-5">
+                <Magnetic>
+                  <a
+                    href={`mailto:${EMAIL_ADDRESS}`}
+                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-emerald px-6 py-3 font-mono text-xs font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-canary"
+                  >
+                    <span>{isEn ? "Email me" : "Escríbeme"}</span>
+                    <span aria-hidden="true">↗</span>
+                  </a>
+                </Magnetic>
+
+                {socials.slice(0, 2).map((s) => (
+                  <a
+                    key={s.label}
+                    href={s.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="border-b border-white/30 py-1 font-mono text-xs font-bold text-white/90 transition-colors hover:border-emerald hover:text-emerald"
+                  >
+                    {s.label} ↗
+                  </a>
+                ))}
+
+                <button
+                  type="button"
+                  onClick={handleCopyEmail}
+                  className="border-b border-white/30 py-1 font-mono text-xs font-bold text-white/90 transition-colors hover:border-emerald hover:text-emerald cursor-pointer"
+                >
+                  {isEn ? "Copy email" : "Copiar correo"}
+                </button>
+
+                <span aria-live="polite" className="font-mono text-xs font-semibold text-emerald">
+                  {copied ? (isEn ? "✓ Email copied" : "✓ Correo copiado") : ""}
+                </span>
+              </div>
+            </Reveal>
+          </div>
+
+          {/* Right: Animated Waving Mascot ("Chuy" / Editorial Wolf) */}
+          <div className="flex items-center justify-center py-2">
             <WavingMascot />
           </div>
-          <p className="eyebrow flex items-center justify-center gap-2">
-            <span className="font-semibold text-indigo">{"//"}</span> 09 · {language === "en" ? "Contact" : "Contacto"}
-          </p>
-          <h2 className="font-display mt-5 text-3xl font-bold tracking-tight text-ink sm:text-5xl">
-            {language === "en" ? (
-              <>
-                Shall we build <span className="text-indigo">something?</span>
-              </>
-            ) : (
-              <>
-                ¿Construimos <span className="text-indigo">algo juntos?</span>
-              </>
-            )}
-          </h2>
-          <p className="mx-auto mt-5 max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-            {language === "en"
-              ? "If you have an idea, project or problem that can be turned into software, let's talk."
-              : "Si tienes una idea, proyecto o problema que pueda convertirse en software, hablemos."}
-          </p>
-        </Reveal>
-
-        <Stagger className="mt-10 flex flex-col items-stretch justify-center gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5" stagger={0.07}>
-          {socials.map((s) => (
-            <StaggerItem key={s.label} className="w-full sm:w-auto">
-              <Magnetic className="w-full sm:w-auto">
-                <motion.a
-                  href={s.href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  whileHover={{ y: -2 }}
-                  whileTap={{ scale: 0.98 }}
-                  transition={{ type: "spring", stiffness: 400, damping: 18 }}
-                  className="group flex min-h-[48px] w-full items-center justify-center gap-2.5 rounded-full border border-ink/15 bg-white/90 px-6 py-3 font-mono text-sm font-medium text-ink backdrop-blur-sm transition-all duration-300 hover:border-indigo hover:bg-indigo hover:text-white hover:shadow-[0_14px_28px_-14px_rgba(79,27,247,0.45)] sm:w-auto"
-                >
-                  <span className="text-muted transition-colors group-hover:text-white">
-                    {iconFor(s.label)}
-                  </span>
-                  {s.label}
-                </motion.a>
-              </Magnetic>
-            </StaggerItem>
-          ))}
-
-          <StaggerItem className="w-full sm:w-auto">
-            <Magnetic className="w-full sm:w-auto">
-              <motion.button
-                type="button"
-                onClick={handleCopyEmail}
-                whileHover={{ y: -2 }}
-                whileTap={{ scale: 0.98 }}
-                className={`flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border px-6 py-3 font-mono text-sm font-medium transition-all duration-300 sm:w-auto ${
-                  copied
-                    ? "border-emerald bg-emerald text-ink"
-                    : "border-line bg-paper-2 text-ink hover:border-emerald hover:bg-emerald/15"
-                }`}
-              >
-                {copied ? (
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <polyline points="20 6 9 17 4 12" />
-                  </svg>
-                ) : (
-                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-                  </svg>
-                )}
-                <span>
-                  {copied
-                    ? language === "en"
-                      ? "Email copied!"
-                      : "¡Correo copiado!"
-                    : language === "en"
-                      ? "Copy email"
-                      : "Copiar correo"}
-                </span>
-              </motion.button>
-            </Magnetic>
-          </StaggerItem>
-        </Stagger>
-
-        <p className="mt-10 break-all font-mono text-xs text-muted">
-          <span className="font-semibold text-emerald-deep">{"//"}</span> {EMAIL_ADDRESS} · let&apos;s build something.
-        </p>
+        </div>
       </div>
     </section>
   );

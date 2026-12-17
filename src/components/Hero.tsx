@@ -1,49 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
-import { motion, AnimatePresence, useScroll, useTransform } from "framer-motion";
+import { useEffect, useState } from "react";
 import Image from "next/image";
-import SignatureLine from "./SignatureLine";
-import TechIcon from "./TechIcon";
-import { Magnetic, TiltCard } from "./MotionPrimitives";
+import { motion, AnimatePresence } from "framer-motion";
+import { socials } from "@/data/site";
+import { Magnetic } from "./MotionPrimitives";
 import { useLanguage } from "@/context/LanguageContext";
 
 const ROLES = {
   es: [
-    { short: "Backend", full: "Backend & System Design", color: "#4f1bf7" },
-    { short: "Datos & BI", full: "Data Science & Business Intelligence", color: "#008a52" },
-    { short: "Cloud", full: "Cloud Computing & DevOps", color: "#0284c7" },
-    { short: "IA & ML", full: "AI & Machine Learning", color: "#4f1bf7" },
+    { short: "Software", full: "Software Engineering · Full Stack", color: "#00d67d" },
+    { short: "Data & BI", full: "Data Engineering & Fabric BI", color: "#ffe44d" },
+    { short: "IA & ML", full: "Inteligencia Artificial & ML", color: "#8b6bff" },
+    { short: "Cloud", full: "Cloud, Kubernetes & DevOps", color: "#00d67d" },
+    { short: "Producto", full: "Producto Digital & Automatización", color: "#ffe44d" },
   ],
   en: [
-    { short: "Backend", full: "Backend & System Design", color: "#4f1bf7" },
-    { short: "Data & BI", full: "Data Science & Business Intelligence", color: "#008a52" },
-    { short: "Cloud", full: "Cloud Computing & DevOps", color: "#0284c7" },
-    { short: "IA & ML", full: "AI & Machine Learning", color: "#4f1bf7" },
+    { short: "Software", full: "Software Engineering · Full Stack", color: "#00d67d" },
+    { short: "Data & BI", full: "Data Engineering & Fabric BI", color: "#ffe44d" },
+    { short: "AI & ML", full: "Artificial Intelligence & ML", color: "#8b6bff" },
+    { short: "Cloud", full: "Cloud, Kubernetes & DevOps", color: "#00d67d" },
+    { short: "Product", full: "Digital Product & Automation", color: "#ffe44d" },
   ],
 };
 
-const CORE_STACK = ["TypeScript", "Next.js", "Python", "NestJS", "PostgreSQL", "Docker", "AWS"];
-
 export default function Hero() {
   const { language } = useLanguage();
-  const ref = useRef<HTMLElement>(null);
+  const isEn = language === "en";
   const [roleIndex, setRoleIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
-
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start start", "end start"],
-  });
-  const yParallax = useTransform(scrollYProgress, [0, 1], [0, 32]);
-  const opacityFade = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
-  const imageY = useTransform(scrollYProgress, [0, 1], [0, -24]);
 
   useEffect(() => {
     if (isPaused) return;
     const id = window.setInterval(() => {
       setRoleIndex((prev) => (prev + 1) % ROLES.es.length);
-    }, 2600);
+    }, 2800);
     return () => window.clearInterval(id);
   }, [isPaused]);
 
@@ -52,265 +43,221 @@ export default function Hero() {
 
   return (
     <section
-      ref={ref}
       id="inicio"
-      className="relative flex min-h-[100dvh] items-center overflow-hidden px-5 pt-24 pb-14 sm:px-6 md:px-10 md:pt-28 md:pb-20"
+      className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-ink px-5 pt-24 pb-10 text-white sm:px-6 md:px-10 md:pt-28"
     >
-      <motion.div
-        style={{ y: yParallax, opacity: opacityFade }}
-        className="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:gap-12"
-      >
-        {/* Columna izquierda */}
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="relative min-w-0"
-        >
-          {/* Perfil compacto en móvil/tablet */}
-          <div className="mb-6 flex items-center gap-3.5 border-b border-line pb-5 lg:hidden">
-            <div className="relative h-14 w-14 shrink-0 overflow-hidden rounded-full ring-2 ring-emerald/60">
-              <Image
-                src="/images/Jose_Olan.jpeg"
-                alt="Jose Olan"
-                fill
-                priority
-                sizes="56px"
-                className="object-cover"
-              />
-            </div>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-2">
-                <span className="relative flex h-2 w-2 shrink-0">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-deep" />
-                </span>
-                <span className="truncate font-mono text-[11px] font-semibold text-emerald-deep">
-                  {language === "en" ? "Available for projects" : "Disponible para proyectos"}
-                </span>
-              </div>
-              <p className="mt-0.5 truncate font-mono text-[11px] text-muted">
-                Full Stack · Data &amp; Cloud · Tabasco, MX
-              </p>
-            </div>
-          </div>
+      {/* Ambient Indigo + Emerald radial glows */}
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse at 78% 46%, rgba(79, 27, 247, 0.24) 0%, rgba(17, 19, 26, 0.1) 42%, transparent 70%), radial-gradient(ellipse at 12% 88%, rgba(0, 214, 125, 0.14), transparent 48%)",
+        }}
+      />
+      <div
+        aria-hidden
+        className="pointer-events-none absolute inset-0 opacity-35"
+        style={{
+          backgroundImage: "radial-gradient(rgba(255,255,255,0.16) 0.75px, transparent 0.75px)",
+          backgroundSize: "26px 26px",
+        }}
+      />
 
-          {/* Status badge en desktop */}
-          <div className="hidden lg:flex flex-wrap items-center gap-3">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald/40 bg-emerald/15 px-3 py-1 font-mono text-[11px] font-semibold text-emerald-deep">
-              <span className="relative flex h-2 w-2">
+      <div className="relative z-10 mx-auto w-full max-w-6xl">
+        <div className="grid items-center gap-10 lg:grid-cols-[1.02fr_0.98fr] lg:gap-10">
+          {/* Left column — Editorial typography & CTAs */}
+          <div className="pt-2">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="inline-flex items-center gap-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.14em] text-white/75"
+            >
+              <span className="relative flex h-2.5 w-2.5 items-center justify-center">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-deep" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald" />
               </span>
-              {language === "en" ? "Available for projects" : "Disponible para proyectos"}
-            </span>
-            <span className="font-mono text-xs text-muted">
-              <span className="text-indigo">{"//"}</span> jose_olan.dev
-            </span>
-          </div>
+              {isEn ? "Available for projects" : "Disponible para proyectos"}
+            </motion.div>
 
-          {/* Título principal Space Grotesk con colores vibrantes */}
-          <h1 className="font-display mt-2 lg:mt-5 text-[2.8rem] font-bold leading-[0.95] tracking-[-0.04em] text-ink sm:text-6xl lg:text-[72px]">
-            Jose <span className="text-indigo">Olan</span>
-            <span className="text-emerald">.</span>
-          </h1>
+            <motion.h1
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
+              className="mt-6 font-display text-6xl font-bold leading-[0.86] tracking-[-0.06em] text-white sm:text-7xl lg:text-[7.2rem]"
+            >
+              Jose
+              <br />
+              Olan<span className="text-emerald">.</span>
+            </motion.h1>
 
-          {/* Subtitular */}
-          <p className="mt-3.5 font-display text-lg font-semibold tracking-tight text-ink sm:text-2xl">
-            {language === "en" ? (
-              <>
-                Engineering partner <span className="text-indigo">in the digital ecosystem</span>
-              </>
-            ) : (
-              <>
-                Aliado de ingeniería <span className="text-indigo">en el ecosistema digital</span>
-              </>
-            )}
-          </p>
-
-          {/* Rotador automático abierto y limpio (sin caja pesada) */}
-          <div
-            onMouseEnter={() => setIsPaused(true)}
-            onMouseLeave={() => setIsPaused(false)}
-            className="mt-6 border-l-2 border-indigo pl-4"
-          >
-            <div className="flex min-h-[26px] items-center gap-2.5">
-              <span
-                className="h-2.5 w-2.5 shrink-0 rounded-full transition-colors duration-300"
-                style={{ backgroundColor: currentRole.color }}
-              />
-              <div className="min-w-0 flex-1">
-                <AnimatePresence mode="wait" initial={false}>
-                  <motion.div
+            {/* Rotating role strip (interactive selector) */}
+            <div
+              className="mt-6"
+              onMouseEnter={() => setIsPaused(true)}
+              onMouseLeave={() => setIsPaused(false)}
+            >
+              <div className="flex h-8 items-center overflow-hidden">
+                <AnimatePresence mode="wait">
+                  <motion.p
                     key={currentRole.full}
-                    initial={{ y: 8, opacity: 0 }}
-                    animate={{ y: 0, opacity: 1 }}
-                    exit={{ y: -8, opacity: 0 }}
-                    transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
-                    className="flex items-center gap-1.5 font-mono text-xs font-semibold text-ink sm:text-[13px]"
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -8 }}
+                    transition={{ duration: 0.25 }}
+                    className="font-display text-xl font-bold tracking-tight sm:text-2xl lg:text-[28px]"
+                    style={{ color: currentRole.color }}
                   >
-                    <span className="leading-snug text-ink">{currentRole.full}</span>
-                    <motion.span
-                      aria-hidden
-                      animate={{ opacity: [1, 0, 1] }}
-                      transition={{ duration: 0.9, repeat: Infinity }}
-                      className="inline-block h-3.5 w-[2px] shrink-0 bg-indigo"
-                    />
-                  </motion.div>
+                    {currentRole.full}
+                  </motion.p>
                 </AnimatePresence>
               </div>
+
+              <div className="mt-2.5 flex flex-wrap gap-1.5" role="group" aria-label={isEn ? "Focus areas" : "Áreas de enfoque"}>
+                {roles.map((r, i) => {
+                  const active = i === roleIndex;
+                  return (
+                    <button
+                      key={r.short}
+                      type="button"
+                      onClick={() => setRoleIndex(i)}
+                      className={`rounded-full px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors cursor-pointer ${
+                        active
+                          ? "bg-white text-ink"
+                          : "border border-white/15 bg-white/5 text-white/70 hover:border-emerald/50 hover:text-white"
+                      }`}
+                    >
+                      {r.short}
+                    </button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div
-              className="mt-2.5 flex flex-wrap items-center gap-3"
-              role="tablist"
-              aria-label={language === "en" ? "Areas of expertise" : "Áreas de especialidad"}
+            <motion.p
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="mt-5 max-w-lg text-[15px] leading-relaxed text-white/75 sm:text-base"
             >
-              {roles.map((role, idx) => {
-                const active = idx === roleIndex;
-                return (
-                  <button
-                    key={role.short}
-                    type="button"
-                    role="tab"
-                    aria-selected={active}
-                    onClick={() => setRoleIndex(idx)}
-                    className={`relative pb-1 font-mono text-[11px] transition-colors ${
-                      active ? "font-semibold text-indigo" : "text-muted hover:text-ink"
-                    }`}
-                  >
-                    {role.short}
-                    {active && (
-                      <motion.span
-                        layoutId="hero-role-underline"
-                        transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-x-0 bottom-0 h-[2px] rounded-full bg-indigo"
-                      />
-                    )}
-                  </button>
-                );
-              })}
-            </div>
-          </div>
+              {isEn
+                ? "I design and develop software connecting engineering, data, artificial intelligence and cloud infrastructure."
+                : "Diseño y desarrollo software y sistemas que conectan datos, inteligencia artificial e infraestructura cloud."}
+            </motion.p>
 
-          {/* Descripción con acentos vibrantes */}
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-muted sm:text-[18px]">
-            {language === "en" ? (
-              <>
-                Full Stack Developer. Building solutions with{" "}
-                <span className="rounded bg-canary/70 px-1.5 py-0.5 font-medium text-ink">code</span>,{" "}
-                <span className="font-medium text-ink underline decoration-emerald decoration-2 underline-offset-4">
-                  data
-                </span>
-                , <span className="font-semibold text-indigo">design</span> and purpose.
-              </>
-            ) : (
-              <>
-                Full Stack Developer. Construyendo soluciones con{" "}
-                <span className="rounded bg-canary/70 px-1.5 py-0.5 font-medium text-ink">código</span>,{" "}
-                <span className="font-medium text-ink underline decoration-emerald decoration-2 underline-offset-4">
-                  datos
-                </span>
-                , <span className="font-semibold text-indigo">diseño</span> y propósito.
-              </>
-            )}
-          </p>
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.18 }}
+              className="mt-7 flex flex-wrap items-center gap-3.5"
+            >
+              <Magnetic>
+                <a
+                  href="#proyectos"
+                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-emerald px-6 py-3 font-mono text-xs font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-canary"
+                >
+                  <span>{isEn ? "Explore my work" : "Explorar mi trabajo"}</span>
+                  <span aria-hidden="true">↗</span>
+                </a>
+              </Magnetic>
 
-          {/* Tira limpia de tecnologías con iconos */}
-          <div className="mt-5 flex flex-wrap items-center gap-x-4 gap-y-2">
-            {CORE_STACK.map((tech) => (
-              <span
-                key={tech}
-                className="inline-flex items-center gap-1.5 font-mono text-[11px] font-medium text-muted transition-colors hover:text-ink"
-              >
-                <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
-                <span>{tech}</span>
-              </span>
-            ))}
-          </div>
-
-          <div className="mt-6 max-w-xl">
-            <SignatureLine />
-          </div>
-
-          {/* CTAs adaptables */}
-          <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5">
-            <Magnetic className="w-full sm:w-auto">
-              <a
-                href="#proyectos"
-                className="group flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full bg-ink px-7 py-3.5 font-mono text-sm font-medium text-white shadow-[0_14px_30px_-14px_rgba(17,19,26,0.55)] transition-all duration-300 hover:bg-indigo hover:shadow-[0_16px_32px_-12px_rgba(79,27,247,0.45)] sm:w-auto"
-              >
-                <span>{language === "en" ? "View projects" : "Ver proyectos"}</span>
-                <span className="transition-transform duration-300 group-hover:translate-x-1">→</span>
-              </a>
-            </Magnetic>
-            <Magnetic className="w-full sm:w-auto">
               <a
                 href="#contacto"
-                className="flex min-h-[48px] w-full items-center justify-center gap-2 rounded-full border border-ink/15 bg-white/90 px-7 py-3.5 font-mono text-sm font-medium text-ink backdrop-blur-sm transition-all duration-300 hover:border-indigo hover:text-indigo hover:shadow-[0_12px_24px_-14px_rgba(79,27,247,0.22)] sm:w-auto"
+                className="inline-flex min-h-[46px] items-center rounded-full border border-white/25 px-6 py-3 font-mono text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:text-emerald"
               >
-                {language === "en" ? "Connect" : "Conectar"}
+                {isEn ? "Let's talk" : "Hablemos"}
               </a>
-            </Magnetic>
+            </motion.div>
           </div>
-        </motion.div>
 
-        {/* Columna derecha: Retrato limpio sin barra macOS + acento esmeralda */}
-        <motion.div
-          initial={{ opacity: 0, y: 24 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.75, delay: 0.18, ease: [0.22, 1, 0.36, 1] }}
-          style={{ y: imageY }}
-          className="relative hidden lg:block"
-        >
-          <div
-            aria-hidden
-            className="absolute inset-0 mx-auto max-w-[400px] translate-x-3 translate-y-3 rounded-2xl border-2 border-emerald/70 bg-emerald/10"
-          />
+          {/* Right column — Editorial Studio Portrait Card (no fade/transparency on hover) */}
+          <motion.div
+            initial={{ opacity: 0, y: 18, scale: 0.98 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="relative mx-auto w-full max-w-[440px] lg:ml-auto lg:mr-0"
+          >
+            {/* Floating Emerald Pill Top-Right */}
+            <span className="absolute -right-2 -top-3 z-20 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-emerald px-3 py-1 font-mono text-[10px] font-bold text-ink shadow-[2px_2px_0_#11131A] sm:right-4">
+              <span className="h-1.5 w-1.5 rounded-full bg-ink" />
+              4 Clouds · AI
+            </span>
 
-          <TiltCard className="relative mx-auto w-full max-w-[400px] rounded-2xl" maxTilt={3}>
-            <div className="overflow-hidden rounded-2xl bg-white shadow-[0_28px_72px_-28px_rgba(17,19,26,0.28)] ring-1 ring-ink/8">
-              <div className="group relative aspect-[4/4.2] w-full overflow-hidden bg-white">
+            <figure className="rounded-3xl border border-white/15 bg-white p-3 text-ink shadow-[0_28px_70px_-24px_rgba(0,0,0,0.65)] transition-transform duration-300 hover:-translate-y-1">
+              {/* macOS Window Chrome Header */}
+              <div className="flex items-center justify-between px-2 pb-2.5 pt-1">
+                <div className="flex items-center gap-1.5" aria-hidden>
+                  <span className="h-2.5 w-2.5 rounded-full bg-emerald" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-canary" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-indigo" />
+                </div>
+                <span className="font-mono text-[11px] font-semibold text-muted">
+                  {"//"} jose_olan.dev
+                </span>
+              </div>
+
+              {/* Crisp Portrait */}
+              <div className="relative aspect-[1.08] w-full overflow-hidden rounded-2xl border border-line bg-paper-2">
                 <Image
                   src="/images/Jose_Olan.jpeg"
-                  alt="Jose Olan"
+                  alt={isEn ? "Portrait of Jose Olan" : "Retrato de Jose Olan"}
                   fill
                   priority
-                  sizes="400px"
-                  className="object-cover transition-transform duration-500 ease-out group-hover:scale-[1.02]"
+                  quality={95}
+                  sizes="(max-width: 1024px) 100vw, 440px"
+                  className="object-cover object-center"
                 />
               </div>
 
-              <div className="flex items-center justify-between border-t border-line bg-white px-5 py-3.5 font-mono text-[11px] text-muted">
-                <span className="inline-flex items-center gap-2 font-medium text-ink">
+              {/* Caption Footer */}
+              <figcaption className="flex items-center justify-between gap-3 px-2 pb-1 pt-3 font-mono text-xs">
+                <span className="flex items-center gap-1.5 font-semibold text-ink">
                   <span className="h-2 w-2 rounded-full bg-indigo" />
                   Full Stack · Cloud
                 </span>
-                <span>Tabasco, MX</span>
-              </div>
-            </div>
-          </TiltCard>
-        </motion.div>
-      </motion.div>
+                <span className="text-muted">Tabasco, MX</span>
+              </figcaption>
+            </figure>
 
-      {/* Indicador de scroll inferior */}
-      <motion.a
-        href="#sobre-mi"
-        aria-label={language === "en" ? "Scroll down" : "Desplazar hacia abajo"}
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 0.9, duration: 0.6 }}
-        className="absolute bottom-6 left-1/2 hidden -translate-x-1/2 flex-col items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-muted transition-colors hover:text-indigo md:flex"
-      >
-        <span>Scroll</span>
-        <span className="relative h-7 w-px overflow-hidden bg-line">
-          <motion.span
-            className="absolute inset-x-0 top-0 h-3 bg-gradient-to-b from-emerald to-indigo"
-            animate={{ y: [-12, 28] }}
-            transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-          />
-        </span>
-      </motion.a>
+            {/* Floating Canary Badge Bottom-Left */}
+            <span className="absolute -bottom-3 -left-2 z-20 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-canary px-3.5 py-1 font-mono text-[10.5px] font-bold text-ink shadow-[2px_2px_0_#11131A] sm:-left-4">
+              49+ Badges
+            </span>
+          </motion.div>
+        </div>
+
+        {/* Hero Footer Strip */}
+        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5 font-mono text-xs text-white/65">
+          <div className="flex items-center gap-5">
+            {socials.slice(0, 2).map((s) => (
+              <a
+                key={s.label}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="transition-colors hover:text-emerald"
+              >
+                {s.label} ↗
+              </a>
+            ))}
+          </div>
+
+          <span className="hidden sm:inline">
+            {isEn ? "Tabasco, Mexico · Remote" : "Tabasco, México · Remoto"}
+          </span>
+
+          <a
+            href="#proyectos"
+            className="inline-flex items-center gap-2.5 font-bold text-emerald transition-opacity hover:opacity-85"
+          >
+            <span className="flex h-7 w-7 items-center justify-center rounded-full border border-emerald/45">
+              ↓
+            </span>
+            <span>{isEn ? "Scroll to explore" : "Desplázate para explorar"}</span>
+          </a>
+        </div>
+      </div>
     </section>
   );
 }

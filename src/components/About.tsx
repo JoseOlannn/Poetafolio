@@ -96,7 +96,7 @@ export default function About() {
 
           {/* Right: Editorial Illustrated Team Scene Card */}
           <Reveal delay={0.1}>
-            <div className="mx-auto flex max-w-[430px] items-center justify-center rounded-3xl border border-line bg-white p-6 shadow-[10px_12px_0_rgba(79,27,247,0.12)] sm:p-8 lg:ml-auto lg:mr-0">
+            <div className="mx-auto flex max-w-[430px] items-center justify-center rounded-3xl border border-line bg-white p-4 shadow-[10px_12px_0_rgba(79,27,247,0.12)] sm:p-8 lg:ml-auto lg:mr-0">
               <TeamPicnicScene />
             </div>
           </Reveal>
@@ -104,7 +104,7 @@ export default function About() {
 
         {/* 4-Stat Editorial Strip */}
         <Reveal delay={0.16}>
-          <div className="mt-14 grid grid-cols-2 divide-y divide-line border-t border-line sm:divide-y-0 lg:grid-cols-4 lg:divide-x">
+          <div className="mt-12 grid grid-cols-2 gap-3 lg:mt-14 lg:grid-cols-4 lg:gap-0 lg:divide-x lg:divide-line lg:border-t lg:border-line">
             {metrics.map((m, idx) => (
               <motion.div
                 key={m.label}
@@ -112,7 +112,7 @@ export default function About() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: 0.06 * idx, duration: 0.4 }}
-                className="px-4 py-6 first:pl-0 lg:px-6"
+                className="rounded-2xl border border-line bg-white p-4 shadow-2xs lg:rounded-none lg:border-0 lg:bg-transparent lg:px-6 lg:py-6 lg:shadow-none lg:first:pl-0"
               >
                 <div className="flex items-baseline gap-2.5">
                   <span className="font-display text-4xl font-bold tracking-tight text-ink sm:text-5xl">

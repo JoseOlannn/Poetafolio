@@ -66,46 +66,48 @@ export default function Contact() {
                   : "Si tienes una idea, un proyecto o un problema que pueda resolverse con software, hablemos."}
               </p>
 
-              <div className="mt-8 flex flex-wrap items-center gap-5">
-                <Magnetic>
+              <div className="mt-8 flex flex-col items-start gap-4 sm:flex-row sm:flex-wrap sm:items-center sm:gap-5">
+                <Magnetic className="block w-full sm:inline-block sm:w-auto">
                   <a
                     href={`mailto:${EMAIL_ADDRESS}`}
-                    className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-emerald px-6 py-3 font-mono text-xs font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-canary"
+                    className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-emerald px-6 py-3 font-mono text-xs font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-canary sm:w-auto"
                   >
                     <span>{isEn ? "Email me" : "Escríbeme"}</span>
                     <span aria-hidden="true">↗</span>
                   </a>
                 </Magnetic>
 
-                {socials.slice(0, 2).map((s) => (
-                  <a
-                    key={s.label}
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="border-b border-white/30 py-1 font-mono text-xs font-bold text-white/90 transition-colors hover:border-emerald hover:text-emerald"
+                <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+                  {socials.slice(0, 2).map((s) => (
+                    <a
+                      key={s.label}
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex min-h-[40px] items-center border-b border-white/30 py-1 font-mono text-xs font-bold text-white/90 transition-colors hover:border-emerald hover:text-emerald"
+                    >
+                      {s.label} ↗
+                    </a>
+                  ))}
+
+                  <button
+                    type="button"
+                    onClick={handleCopyEmail}
+                    className="inline-flex min-h-[40px] items-center border-b border-white/30 py-1 font-mono text-xs font-bold text-white/90 transition-colors hover:border-emerald hover:text-emerald cursor-pointer"
                   >
-                    {s.label} ↗
-                  </a>
-                ))}
+                    {isEn ? "Copy email" : "Copiar correo"}
+                  </button>
 
-                <button
-                  type="button"
-                  onClick={handleCopyEmail}
-                  className="border-b border-white/30 py-1 font-mono text-xs font-bold text-white/90 transition-colors hover:border-emerald hover:text-emerald cursor-pointer"
-                >
-                  {isEn ? "Copy email" : "Copiar correo"}
-                </button>
-
-                <span aria-live="polite" className="font-mono text-xs font-semibold text-emerald">
-                  {copied ? (isEn ? "✓ Email copied" : "✓ Correo copiado") : ""}
-                </span>
+                  <span aria-live="polite" className="font-mono text-xs font-semibold text-emerald">
+                    {copied ? (isEn ? "✓ Email copied" : "✓ Correo copiado") : ""}
+                  </span>
+                </div>
               </div>
             </Reveal>
           </div>
 
           {/* Right: Animated Waving Mascot ("Chuy" / Editorial Wolf) */}
-          <div className="flex items-center justify-center py-2">
+          <div className="flex scale-95 items-center justify-center py-2 sm:scale-100">
             <WavingMascot />
           </div>
         </div>

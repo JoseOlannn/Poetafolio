@@ -35,6 +35,7 @@ export default function Projects() {
   const [activeVisibleIdx, setActiveVisibleIdx] = useState(0);
   const [modalProject, setModalProject] = useState<Project | null>(null);
   const chapterRefs = useRef<(HTMLElement | null)[]>([]);
+  const mobileCardRefs = useRef<(HTMLElement | null)[]>([]);
 
   const visibleProjects = projects
     .map((p, masterIndex) => ({ project: p, masterIndex }))
@@ -90,7 +91,8 @@ export default function Projects() {
     if (visibleProjects.length === 0) return;
     const next = Math.max(0, Math.min(visibleProjects.length - 1, idx));
     setActiveVisibleIdx(next);
-    const el = chapterRefs.current[next];
+    const targetList = window.innerWidth >= 1024 ? chapterRefs.current : mobileCardRefs.current;
+    const el = targetList[next];
     if (el) {
       el.scrollIntoView({ behavior: "smooth", block: "start" });
     }
@@ -181,13 +183,119 @@ export default function Projects() {
           })}
         </div>
 
-        {/* 2-Column Sticky Scrollytelling Story Layout */}
-        <div className="relative mt-10 grid items-start gap-8 lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
+        {/* Mobile Vertical Cards (each project keeps its own animated scene above details) */}
+        <div className="mt-8 flex flex-col gap-6 lg:hidden">
+          {visibleProjects.map(({ project }, i) => {
+            const accent = STAGE_ACCENTS[project.accent] ?? STAGE_ACCENTS.terra;
+            const numLabel = String(i + 1).padStart(2, "0");
+
+            return (
+              <article
+                key={`mobile-${project.id}`}
+                ref={(el) => {
+                  mobileCardRefs.current[i] = el;
+                }}
+                id={`trabajo-m-${project.id}`}
+                className="scroll-mt-24 overflow-hidden rounded-2xl border border-line bg-white shadow-[0_14px_38px_-22px_rgba(17,19,26,0.22)]"
+              >
+                {/* Color-Block Animated Mascot Header */}
+                <div
+                  className="relative flex min-h-[250px] flex-col justify-between overflow-hidden"
+                  style={{ backgroundColor: accent.bg }}
+                >
+                  <div className="project-cover-grid absolute inset-0 opacity-65" />
+
+                  <div className="relative z-10 flex items-center justify-between gap-2 px-4 pt-3.5">
+                    <span
+                      className="rounded-full px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest backdrop-blur-sm"
+                      style={{
+                        backgroundColor:
+                          accent.fg === "#ffffff" ? "rgba(255,255,255,0.16)" : "rgba(17,19,26,0.1)",
+                        color: accent.fg,
+                      }}
+                    >
+                      {project.stack[0] ?? "Project"}
+                    </span>
+                    <span
+                      className="font-mono text-xs font-bold tabular-nums opacity-90"
+                      style={{ color: accent.fg }}
+                    >
+                      {numLabel} / {totalCounter}
+                    </span>
+                  </div>
+
+                  <div className="relative z-10 flex flex-1 items-center justify-center px-4 py-4">
+                    <ProjectMascotScene id={project.id} accent={project.accent} />
+                  </div>
+                </div>
+
+                {/* Card Body */}
+                <div className="p-5">
+                  <p className="font-mono text-[10.5px] font-bold uppercase tracking-wider text-indigo">
+                    {project.subtitle}
+                  </p>
+                  <h3 className="mt-1.5 font-display text-2xl font-bold leading-tight tracking-tight text-ink">
+                    {project.name}
+                  </h3>
+                  <p className="mt-2.5 text-sm leading-relaxed text-muted">
+                    {project.description}
+                  </p>
+
+                  <div className="mt-4 flex flex-wrap gap-1.5">
+                    {project.stack.slice(0, 5).map((tech) => (
+                      <span key={tech} className="chip">
+                        <TechIcon name={tech} className="h-3.5 w-3.5 shrink-0" />
+                        <span>{tech}</span>
+                      </span>
+                    ))}
+                    {project.stack.length > 5 && (
+                      <span className="chip text-muted">+{project.stack.length - 5}</span>
+                    )}
+                  </div>
+
+                  <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-line pt-4">
+                    <div className="flex flex-wrap items-center gap-3">
+                      {project.links.length > 0 ? (
+                        project.links.map((link) => (
+                          <a
+                            key={link.label}
+                            href={link.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex min-h-[44px] items-center gap-1 border-b border-indigo pb-0.5 font-mono text-xs font-bold text-indigo"
+                          >
+                            {link.label} ↗
+                          </a>
+                        ))
+                      ) : (
+                        <span className="font-mono text-xs text-muted">
+                          {isEn ? "Private · In development" : "Privado · En desarrollo"}
+                        </span>
+                      )}
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setModalProject(project)}
+                      className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-ink/20 bg-paper-2 px-4 py-2 font-mono text-xs font-bold text-ink transition-colors hover:border-indigo hover:text-indigo cursor-pointer"
+                    >
+                      <span>{isEn ? "See details" : "Ver detalles"}</span>
+                      <span aria-hidden="true" className="text-indigo">+</span>
+                    </button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+
+        {/* Desktop 2-Column Sticky Scrollytelling Story Layout */}
+        <div className="relative mt-10 hidden items-start gap-8 lg:grid lg:grid-cols-[1.12fr_0.88fr] lg:gap-14">
           {/* Left Column — Sticky Color-Block Animated Mascot Stage */}
           <div className="group sticky top-[74px] z-20 flex flex-col overflow-hidden rounded-3xl border border-line bg-ink shadow-[0_24px_56px_-24px_rgba(17,19,26,0.38)] lg:top-[max(6.25rem,calc(50vh-265px))]">
             {/* Upper Vibrant Color-Block Scene with Animated Mascots & Characters */}
             <div
-              className="relative flex min-h-[300px] flex-col justify-between overflow-hidden transition-colors duration-500 sm:min-h-[360px] lg:min-h-[425px]"
+              className="relative flex h-[320px] flex-col justify-between overflow-hidden transition-colors duration-500 sm:h-[360px] lg:h-[425px]"
               style={{ backgroundColor: stageAccent.bg }}
             >
               <div className="project-cover-grid absolute inset-0 opacity-65" />
@@ -217,10 +325,10 @@ export default function Projects() {
                 <AnimatePresence mode="wait">
                   <motion.div
                     key={activeEntry.project.id}
-                    initial={{ opacity: 0, scale: 0.94, y: 8 }}
-                    animate={{ opacity: 1, scale: 1, y: 0 }}
-                    exit={{ opacity: 0, scale: 0.96, y: -8 }}
-                    transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
+                    initial={{ opacity: 0, scale: 0.97 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.98 }}
+                    transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
                     className="flex w-full justify-center"
                   >
                     <ProjectMascotScene

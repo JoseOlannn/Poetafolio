@@ -51,15 +51,15 @@ export default function ProjectDetailModal({
             exit={{ scale: 0.96, opacity: 0, y: 16 }}
             transition={{ type: "spring", stiffness: 320, damping: 28 }}
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90dvh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-line bg-white text-ink shadow-[0_32px_90px_-20px_rgba(17,19,26,0.65)]"
+            className="relative max-h-[92dvh] w-full max-w-3xl overflow-y-auto rounded-2xl border border-line bg-white text-ink shadow-[0_32px_90px_-20px_rgba(17,19,26,0.65)] sm:rounded-3xl"
           >
             {/* Header */}
-            <div className="relative border-b border-line bg-paper-2/70 p-6 pr-16 sm:p-9 sm:pr-20">
+            <div className="relative border-b border-line bg-paper-2/70 p-5 pr-14 sm:p-9 sm:pr-20">
               <button
                 type="button"
                 onClick={onClose}
                 aria-label={isEn ? "Close project details" : "Cerrar detalles del proyecto"}
-                className="absolute right-5 top-5 flex h-10 w-10 items-center justify-center rounded-full bg-ink font-mono text-lg text-white transition-colors hover:bg-indigo cursor-pointer"
+                className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-ink font-mono text-lg text-white transition-colors hover:bg-indigo cursor-pointer sm:right-5 sm:top-5"
               >
                 ×
               </button>
@@ -79,7 +79,7 @@ export default function ProjectDetailModal({
             </div>
 
             {/* Body */}
-            <div className="p-6 sm:p-9">
+            <div className="p-5 sm:p-9">
               <h3 className="font-display text-lg font-bold text-ink">
                 {isEn ? "Key capabilities" : "Características principales"}
               </h3>
@@ -106,7 +106,7 @@ export default function ProjectDetailModal({
 
               <div className="mt-8 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6">
                 {project.links.length > 0 ? (
-                  <div className="flex flex-wrap items-center gap-3">
+                  <div className="flex w-full flex-col gap-3 sm:w-auto sm:flex-row sm:flex-wrap sm:items-center">
                     {project.links.map((link, i) => (
                       <a
                         key={link.label}
@@ -115,8 +115,8 @@ export default function ProjectDetailModal({
                         rel="noopener noreferrer"
                         className={
                           i === 0
-                            ? "inline-flex min-h-[44px] items-center gap-2 rounded-full bg-ink px-6 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-indigo"
-                            : "inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-line px-5 py-2.5 font-mono text-xs font-semibold text-ink transition-colors hover:border-indigo hover:text-indigo"
+                            ? "inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-full bg-ink px-6 py-2.5 font-mono text-xs font-semibold text-white transition-colors hover:bg-indigo sm:w-auto"
+                            : "inline-flex min-h-[44px] w-full items-center justify-center gap-1.5 rounded-full border border-line px-5 py-2.5 font-mono text-xs font-semibold text-ink transition-colors hover:border-indigo hover:text-indigo sm:w-auto"
                         }
                       >
                         {link.label} ↗

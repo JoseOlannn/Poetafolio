@@ -33,10 +33,10 @@ export default function Stack() {
         />
 
         {/* 2-Column Interactive Stack Selector + Dark Showcase */}
-        <div className="mt-10 grid border-y border-line lg:grid-cols-[0.78fr_1.22fr] lg:gap-8">
-          {/* Left Domain List */}
+        <div className="mt-10 grid gap-5 lg:grid-cols-[0.78fr_1.22fr] lg:gap-8 lg:border-y lg:border-line">
+          {/* Domain Selector (Horizontal Pills on Mobile, Editorial Rows on Desktop) */}
           <div
-            className="flex flex-col py-2 lg:py-3"
+            className="no-scrollbar -mx-5 flex flex-nowrap gap-2 overflow-x-auto px-5 pb-1 lg:mx-0 lg:flex-col lg:gap-0 lg:overflow-visible lg:px-0 lg:py-3"
             role="tablist"
             aria-label={isEn ? "Technical domains" : "Áreas técnicas"}
           >
@@ -50,11 +50,13 @@ export default function Stack() {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveIdx(i)}
-                  className={`flex items-center justify-between gap-3 border-b border-line/70 py-4 pr-3 text-left transition-colors last:border-b-0 cursor-pointer ${
-                    isActive ? "text-indigo" : "text-ink/80 hover:text-ink"
+                  className={`flex min-h-[42px] shrink-0 items-center justify-between gap-2.5 rounded-full border px-3.5 py-2 text-left transition-colors cursor-pointer lg:min-h-0 lg:w-full lg:shrink lg:gap-3 lg:rounded-none lg:border-0 lg:border-b lg:border-line/70 lg:bg-transparent lg:px-0 lg:py-4 lg:pr-3 lg:last:border-b-0 ${
+                    isActive
+                      ? "border-ink bg-ink text-white lg:text-indigo"
+                      : "border-line bg-white text-ink/80 hover:border-indigo/40 hover:text-ink lg:text-ink/80"
                   }`}
                 >
-                  <div className="flex items-center gap-3">
+                  <div className="flex items-center gap-2.5 lg:gap-3">
                     <span
                       className={`h-2 w-2 shrink-0 rounded-full transition-transform ${
                         isActive ? "scale-125" : "border border-muted/50 bg-transparent"
@@ -62,9 +64,15 @@ export default function Stack() {
                       style={isActive ? { backgroundColor: dot } : undefined}
                       aria-hidden
                     />
-                    <span className="font-display text-sm font-bold sm:text-[15px]">{group.title}</span>
+                    <span className="whitespace-nowrap font-display text-xs font-bold sm:text-sm lg:whitespace-normal lg:text-[15px]">
+                      {group.title}
+                    </span>
                   </div>
-                  <span className={`font-mono text-[11px] font-semibold ${isActive ? "text-indigo" : "text-muted"}`}>
+                  <span
+                    className={`font-mono text-[11px] font-semibold ${
+                      isActive ? "text-emerald lg:text-indigo" : "text-muted"
+                    }`}
+                  >
                     {group.skills.length}
                   </span>
                 </button>
@@ -73,7 +81,7 @@ export default function Stack() {
           </div>
 
           {/* Right Dark Interactive Showcase Panel */}
-          <div className="relative flex min-h-[330px] flex-col justify-center overflow-hidden bg-ink p-7 text-white sm:p-10">
+          <div className="relative flex min-h-[370px] flex-col justify-between overflow-hidden rounded-2xl bg-ink p-6 text-white sm:min-h-[400px] sm:p-10 lg:min-h-[468px] lg:rounded-none">
             <div
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-35"
@@ -87,27 +95,29 @@ export default function Stack() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={currentGroup.title}
-                initial={{ opacity: 0, y: 8 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -6 }}
-                transition={{ duration: 0.22 }}
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                exit={{ opacity: 0 }}
+                transition={{ duration: 0.15 }}
                 aria-live="polite"
-                className="relative z-10"
+                className="relative z-10 flex h-full flex-col justify-between"
               >
-                <h3 className="font-display text-2xl font-bold tracking-tight text-emerald sm:text-4xl">
-                  {currentGroup.title}
-                </h3>
+                <div>
+                  <h3 className="font-display text-2xl font-bold tracking-tight text-emerald sm:text-4xl">
+                    {currentGroup.title}
+                  </h3>
 
-                <div className="mt-6 flex flex-wrap gap-2">
-                  {currentGroup.skills.map((skill) => (
-                    <span
-                      key={skill}
-                      className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 font-mono text-xs font-medium text-white/90 transition-colors hover:border-emerald/60 hover:bg-white/14"
-                    >
-                      <TechIcon name={skill} className="h-3.5 w-3.5 shrink-0" />
-                      <span>{skill}</span>
-                    </span>
-                  ))}
+                  <div className="mt-6 flex flex-wrap gap-2">
+                    {currentGroup.skills.map((skill) => (
+                      <span
+                        key={skill}
+                        className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/8 px-3 py-1.5 font-mono text-xs font-medium text-white/90 transition-colors hover:border-emerald/60 hover:bg-white/14"
+                      >
+                        <TechIcon name={skill} className="h-3.5 w-3.5 shrink-0" />
+                        <span>{skill}</span>
+                      </span>
+                    ))}
+                  </div>
                 </div>
 
                 <p className="mt-7 font-mono text-[11px] uppercase tracking-[0.12em] text-white/55">

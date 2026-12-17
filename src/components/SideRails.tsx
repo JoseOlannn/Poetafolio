@@ -69,42 +69,61 @@ export default function SideRails() {
 
   useEffect(() => {
     const ids = CHAPTERS.es.map((c) => c.id);
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let raf = 0;
 
-    if (elements.length === 0) return;
+    const updateActive = () => {
+      raf = 0;
+      const threshold = window.innerHeight * 0.42;
+      let current = ids[0] ?? "inicio";
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = id;
         }
-      },
-      { rootMargin: "-30% 0px -45% 0px", threshold: [0.05, 0.25, 0.5] }
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      setActiveId((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleUpdate = () => {
+      if (!raf) {
+        raf = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
 
   const currentIdx = chapters.findIndex((c) => c.id === activeId);
   const displayIdx = String(Math.max(1, currentIdx === -1 ? 1 : currentIdx + 1)).padStart(2, "0");
   const totalIdx = String(chapters.length).padStart(2, "0");
+  const onDark = activeId === "inicio" || activeId === "contacto";
+
+  const capsuleStyle = onDark
+    ? "border-white/15 bg-ink/80 text-white/75 shadow-[0_12px_30px_-14px_rgba(0,0,0,0.6)]"
+    : "border-line/90 bg-white/88 text-muted shadow-[0_12px_28px_-16px_rgba(17,19,26,0.2)]";
+
+  const tooltipStyle = onDark
+    ? "border-white/20 bg-ink text-white"
+    : "border-line bg-white text-ink";
 
   return (
     <>
-      {/* Lateral izquierdo limpio sin cápsula pesada */}
+      {/* Lateral izquierdo en cápsula adaptativa */}
       <aside
         aria-label={language === "en" ? "Quick social links" : "Redes sociales"}
-        className="fixed left-4 top-1/2 z-30 hidden w-8 -translate-y-1/2 flex-col items-center gap-4 xl:flex 2xl:left-7"
+        className={`fixed left-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 rounded-full border px-2 py-3.5 backdrop-blur-md transition-colors duration-300 min-[1440px]:flex 2xl:left-6 ${capsuleStyle}`}
       >
-        <span className="h-14 w-px bg-line" aria-hidden />
-
-        <div className="flex flex-col items-center gap-3">
+        <div className="flex flex-col items-center gap-2">
           {socials.map((s) => (
             <a
               key={s.label}
@@ -112,35 +131,41 @@ export default function SideRails() {
               target="_blank"
               rel="noopener noreferrer"
               aria-label={s.label}
-              className="group relative flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors duration-200 hover:text-indigo"
+              className={`group relative flex h-7 w-7 items-center justify-center rounded-full transition-colors duration-200 ${
+                onDark ? "text-white/75 hover:bg-white/10 hover:text-emerald" : "text-muted hover:bg-indigo/8 hover:text-indigo"
+              }`}
             >
               <SocialSvg label={s.label} />
-              <span className="pointer-events-none absolute left-8 whitespace-nowrap font-mono text-[10px] font-medium text-ink opacity-0 transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100">
+              <span
+                className={`pointer-events-none absolute left-9 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium opacity-0 shadow-sm transition-all duration-200 group-hover:translate-x-1 group-hover:opacity-100 ${tooltipStyle}`}
+              >
                 {s.label}
               </span>
             </a>
           ))}
         </div>
 
-        <span className="h-8 w-px bg-line" aria-hidden />
+        <span className={`h-6 w-px ${onDark ? "bg-white/15" : "bg-line"}`} aria-hidden />
 
-        <span className="[writing-mode:vertical-rl] rotate-180 select-none font-mono text-[10px] tracking-[0.22em] text-muted/75">
+        <span
+          className={`[writing-mode:vertical-rl] rotate-180 select-none font-mono text-[9.5px] tracking-[0.22em] ${
+            onDark ? "text-white/55" : "text-muted/80"
+          }`}
+        >
           JOSE_OLAN.DEV
         </span>
-
-        <span className="h-14 w-px bg-line" aria-hidden />
       </aside>
 
-      {/* Lateral derecho limpio con acentos esmeralda/índigo */}
+      {/* Lateral derecho en cápsula adaptativa */}
       <aside
         aria-label={language === "en" ? "Section navigation" : "Navegación por secciones"}
-        className="fixed right-4 top-1/2 z-30 hidden w-8 -translate-y-1/2 flex-col items-center gap-3 xl:flex 2xl:right-7"
+        className={`fixed right-4 top-1/2 z-30 hidden -translate-y-1/2 flex-col items-center gap-3 rounded-full border px-2 py-3.5 backdrop-blur-md transition-colors duration-300 min-[1440px]:flex 2xl:right-6 ${capsuleStyle}`}
       >
-        <span className="font-mono text-[10px] font-bold text-indigo">
+        <span className={`font-mono text-[10px] font-bold tabular-nums ${onDark ? "text-emerald" : "text-indigo"}`}>
           {displayIdx}/{totalIdx}
         </span>
 
-        <div className="flex flex-col items-center gap-2.5 py-1">
+        <div className="flex flex-col items-center gap-2 py-0.5">
           {chapters.map((c) => {
             const active = c.id === activeId;
             return (
@@ -148,17 +173,23 @@ export default function SideRails() {
                 key={c.id}
                 href={`#${c.id}`}
                 aria-label={`${c.index} ${c.label}`}
-                className="group relative flex h-3 w-3 items-center justify-center"
+                className="group relative flex h-3.5 w-3.5 items-center justify-center"
               >
                 <span
                   className={`block rounded-full transition-all duration-200 ${
                     active
-                      ? "h-2.5 w-2.5 bg-indigo ring-2 ring-emerald/60"
-                      : "h-1.5 w-1.5 bg-muted/40 group-hover:scale-125 group-hover:bg-indigo"
+                      ? onDark
+                        ? "h-2.5 w-2.5 bg-emerald ring-2 ring-emerald/35"
+                        : "h-2.5 w-2.5 bg-indigo ring-2 ring-emerald/60"
+                      : onDark
+                        ? "h-1.5 w-1.5 bg-white/35 group-hover:scale-125 group-hover:bg-emerald"
+                        : "h-1.5 w-1.5 bg-muted/40 group-hover:scale-125 group-hover:bg-indigo"
                   }`}
                 />
-                <span className="pointer-events-none absolute right-5 flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] font-medium text-ink opacity-0 transition-all duration-200 group-hover:-translate-x-1 group-hover:opacity-100">
-                  <span className="text-indigo">{c.index}</span>
+                <span
+                  className={`pointer-events-none absolute right-7 flex items-center gap-1.5 whitespace-nowrap rounded-full border px-2.5 py-1 font-mono text-[10px] font-medium opacity-0 shadow-sm transition-all duration-200 group-hover:-translate-x-1 group-hover:opacity-100 ${tooltipStyle}`}
+                >
+                  <span className={onDark ? "font-bold text-emerald" : "font-bold text-indigo"}>{c.index}</span>
                   <span>{c.label}</span>
                 </span>
               </a>
@@ -166,7 +197,10 @@ export default function SideRails() {
           })}
         </div>
 
-        <div className="relative h-14 w-[2px] overflow-hidden rounded-full bg-line" aria-hidden>
+        <div
+          className={`relative h-12 w-[2px] overflow-hidden rounded-full ${onDark ? "bg-white/15" : "bg-line"}`}
+          aria-hidden
+        >
           <motion.div
             className="h-full w-full origin-top bg-gradient-to-b from-emerald via-indigo to-canary"
             style={{ scaleY }}

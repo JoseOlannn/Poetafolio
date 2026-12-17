@@ -44,7 +44,7 @@ export default function Hero() {
   return (
     <section
       id="inicio"
-      className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-ink px-5 pt-24 pb-10 text-white sm:px-6 md:px-10 md:pt-28"
+      className="relative flex min-h-[100dvh] flex-col justify-center overflow-hidden bg-ink px-5 pt-20 pb-8 text-white sm:px-6 sm:pt-24 md:px-10 md:pt-28 md:pb-10"
     >
       {/* Ambient Indigo + Emerald radial glows */}
       <div
@@ -85,7 +85,7 @@ export default function Hero() {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.05, ease: [0.22, 1, 0.36, 1] }}
-              className="mt-6 font-display text-6xl font-bold leading-[0.86] tracking-[-0.06em] text-white sm:text-7xl lg:text-[7.2rem]"
+              className="mt-4 font-display text-[52px] font-bold leading-[0.86] tracking-[-0.06em] text-white sm:mt-6 sm:text-7xl lg:text-[7.2rem]"
             >
               Jose
               <br />
@@ -94,11 +94,11 @@ export default function Hero() {
 
             {/* Rotating role strip (interactive selector) */}
             <div
-              className="mt-6"
+              className="mt-5 sm:mt-6"
               onMouseEnter={() => setIsPaused(true)}
               onMouseLeave={() => setIsPaused(false)}
             >
-              <div className="flex h-8 items-center overflow-hidden">
+              <div className="flex min-h-[2rem] items-center overflow-hidden">
                 <AnimatePresence mode="wait">
                   <motion.p
                     key={currentRole.full}
@@ -150,12 +150,12 @@ export default function Hero() {
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.5, delay: 0.18 }}
-              className="mt-7 flex flex-wrap items-center gap-3.5"
+              className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3.5"
             >
-              <Magnetic>
+              <Magnetic className="block w-full sm:inline-block sm:w-auto">
                 <a
                   href="#proyectos"
-                  className="inline-flex min-h-[46px] items-center gap-2 rounded-full bg-emerald px-6 py-3 font-mono text-xs font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-canary"
+                  className="inline-flex min-h-[46px] w-full items-center justify-center gap-2 rounded-full bg-emerald px-6 py-3 font-mono text-xs font-bold text-ink transition-all duration-300 hover:-translate-y-0.5 hover:bg-canary sm:w-auto"
                 >
                   <span>{isEn ? "Explore my work" : "Explorar mi trabajo"}</span>
                   <span aria-hidden="true">↗</span>
@@ -164,7 +164,7 @@ export default function Hero() {
 
               <a
                 href="#contacto"
-                className="inline-flex min-h-[46px] items-center rounded-full border border-white/25 px-6 py-3 font-mono text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:text-emerald"
+                className="inline-flex min-h-[46px] w-full items-center justify-center rounded-full border border-white/25 px-6 py-3 font-mono text-xs font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:border-emerald hover:text-emerald sm:w-auto"
               >
                 {isEn ? "Let's talk" : "Hablemos"}
               </a>
@@ -176,10 +176,10 @@ export default function Hero() {
             initial={{ opacity: 0, y: 18, scale: 0.98 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
-            className="relative mx-auto w-full max-w-[440px] lg:ml-auto lg:mr-0"
+            className="relative mx-auto w-full max-w-[440px] px-1 sm:px-0 lg:ml-auto lg:mr-0"
           >
             {/* Floating Emerald Pill Top-Right */}
-            <span className="absolute -right-2 -top-3 z-20 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-emerald px-3 py-1 font-mono text-[10px] font-bold text-ink shadow-[2px_2px_0_#11131A] sm:right-4">
+            <span className="absolute right-2 -top-2.5 z-20 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-emerald px-3 py-1 font-mono text-[10px] font-bold text-ink shadow-[2px_2px_0_#11131A] sm:right-4 sm:-top-3">
               <span className="h-1.5 w-1.5 rounded-full bg-ink" />
               4 Clouds · AI
             </span>
@@ -221,14 +221,14 @@ export default function Hero() {
             </figure>
 
             {/* Floating Canary Badge Bottom-Left */}
-            <span className="absolute -bottom-3 -left-2 z-20 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-canary px-3.5 py-1 font-mono text-[10.5px] font-bold text-ink shadow-[2px_2px_0_#11131A] sm:-left-4">
+            <span className="absolute -bottom-2.5 left-2 z-20 inline-flex items-center gap-1.5 rounded-full border-2 border-ink bg-canary px-3.5 py-1 font-mono text-[10.5px] font-bold text-ink shadow-[2px_2px_0_#11131A] sm:-bottom-3 sm:-left-4">
               49+ Badges
             </span>
           </motion.div>
         </div>
 
         {/* Hero Footer Strip */}
-        <div className="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-white/12 pt-5 font-mono text-xs text-white/65">
+        <div className="mt-8 flex flex-col items-start justify-between gap-3 border-t border-white/12 pt-5 font-mono text-xs text-white/65 sm:mt-10 sm:flex-row sm:items-center sm:gap-4">
           <div className="flex items-center gap-5">
             {socials.slice(0, 2).map((s) => (
               <a

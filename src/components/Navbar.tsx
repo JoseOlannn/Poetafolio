@@ -69,27 +69,41 @@ export default function Navbar() {
 
   useEffect(() => {
     const ids = SECTION_META.es.map((s) => s.id);
-    const elements = ids
-      .map((id) => document.getElementById(id))
-      .filter((el): el is HTMLElement => el !== null);
+    let raf = 0;
 
-    if (elements.length === 0) return;
+    const updateActive = () => {
+      raf = 0;
+      const threshold = window.innerHeight * 0.42;
+      let current = ids[0] ?? "inicio";
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target.id) {
-          setActiveId(visible[0].target.id);
+      for (const id of ids) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= threshold) {
+          current = id;
         }
-      },
-      { rootMargin: "-30% 0px -45% 0px", threshold: [0.05, 0.25, 0.5] }
-    );
+      }
 
-    elements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+      setActiveId((prev) => (prev === current ? prev : current));
+    };
+
+    const scheduleUpdate = () => {
+      if (!raf) {
+        raf = window.requestAnimationFrame(updateActive);
+      }
+    };
+
+    scheduleUpdate();
+    window.addEventListener("scroll", scheduleUpdate, { passive: true });
+    window.addEventListener("resize", scheduleUpdate, { passive: true });
+    return () => {
+      if (raf) window.cancelAnimationFrame(raf);
+      window.removeEventListener("scroll", scheduleUpdate);
+      window.removeEventListener("resize", scheduleUpdate);
+    };
   }, []);
+
+  const onHero = !scrolled && !open;
 
   return (
     <>
@@ -110,17 +124,30 @@ export default function Navbar() {
           <a
             href="#inicio"
             onClick={() => setOpen(false)}
-            className="group inline-flex min-h-[44px] items-center gap-2 font-mono text-sm tracking-tight text-ink transition-colors"
+            className={`group inline-flex min-h-[44px] items-center gap-2 font-mono text-sm tracking-tight transition-colors ${
+              onHero ? "text-white" : "text-ink"
+            }`}
           >
             <span className="inline-block h-2 w-2 rounded-full bg-emerald transition-transform duration-300 group-hover:scale-125" />
             <span>
-              <span className="text-muted transition-colors group-hover:text-indigo">{"//"}</span> jose_olan
-              <span className="text-indigo">.dev</span>
+              <span
+                className={`transition-colors ${
+                  onHero ? "text-white/55 group-hover:text-emerald" : "text-muted group-hover:text-indigo"
+                }`}
+              >
+                {"//"}
+              </span>{" "}
+              jose_olan
+              <span className={onHero ? "text-emerald" : "text-indigo"}>.dev</span>
             </span>
           </a>
 
           <div className="hidden md:flex items-center gap-2">
-            <div className="mr-4 flex items-center gap-1 rounded-full border border-line/80 bg-white/85 p-1 backdrop-blur-sm">
+            <div
+              className={`mr-4 flex items-center gap-1 rounded-full border p-1 backdrop-blur-sm transition-colors ${
+                onHero ? "border-white/15 bg-white/8" : "border-line/80 bg-white/85"
+              }`}
+            >
               {navLinks.map((l) => {
                 const isActive = `#${activeId}` === l.href;
                 return (
@@ -128,14 +155,22 @@ export default function Navbar() {
                     key={l.href}
                     href={l.href}
                     className={`relative rounded-full px-3.5 py-1.5 font-mono text-[12px] transition-colors ${
-                      isActive ? "text-indigo font-medium" : "text-muted hover:text-ink"
+                      onHero
+                        ? isActive
+                          ? "text-white font-semibold"
+                          : "text-white/75 hover:text-white"
+                        : isActive
+                          ? "text-indigo font-medium"
+                          : "text-muted hover:text-ink"
                     }`}
                   >
                     {isActive && (
                       <motion.span
                         layoutId="navbar-active-pill"
                         transition={{ type: "spring", stiffness: 380, damping: 30 }}
-                        className="absolute inset-0 rounded-full bg-indigo/8 border border-indigo/20"
+                        className={`absolute inset-0 rounded-full border ${
+                          onHero ? "bg-white/15 border-white/25" : "bg-indigo/8 border-indigo/20"
+                        }`}
                       />
                     )}
                     <span className="relative z-10">{l.label}</span>
@@ -148,7 +183,11 @@ export default function Navbar() {
               type="button"
               onClick={toggleLanguage}
               aria-label={language === "es" ? "Cambiar idioma a inglés" : "Switch language to Spanish"}
-              className="relative flex items-center gap-1 rounded-full border border-line bg-white p-1 font-mono text-[11px] text-muted transition-colors hover:border-indigo/30"
+              className={`relative flex items-center gap-1 rounded-full border p-1 font-mono text-[11px] transition-colors ${
+                onHero
+                  ? "border-white/20 bg-white/10 text-white/75 hover:border-emerald/50"
+                  : "border-line bg-white text-muted hover:border-indigo/30"
+              }`}
             >
               {(["es", "en"] as const).map((lang) => {
                 const active = language === lang;
@@ -156,7 +195,11 @@ export default function Navbar() {
                   <span
                     key={lang}
                     className={`relative z-10 rounded-full px-2 py-0.5 uppercase tracking-wider transition-colors ${
-                      active ? "text-ink font-bold" : "text-muted/70"
+                      active
+                        ? "text-ink font-bold"
+                        : onHero
+                          ? "text-white/75"
+                          : "text-muted/70"
                     }`}
                   >
                     {active && (
@@ -175,7 +218,11 @@ export default function Navbar() {
             <Magnetic strength={5}>
               <a
                 href="#contacto"
-                className="ml-2 inline-flex items-center gap-1.5 rounded-full bg-ink px-4 py-1.5 font-mono text-[12px] font-medium text-white transition-colors duration-300 hover:bg-indigo"
+                className={`ml-2 inline-flex items-center gap-1.5 rounded-full px-4 py-1.5 font-mono text-[12px] font-medium transition-colors duration-300 ${
+                  onHero
+                    ? "bg-emerald text-ink font-bold hover:bg-canary"
+                    : "bg-ink text-white hover:bg-indigo"
+                }`}
               >
                 <span>{language === "en" ? "Connect" : "Conectar"}</span>
                 <span aria-hidden>↗</span>
@@ -189,7 +236,11 @@ export default function Navbar() {
               type="button"
               onClick={toggleLanguage}
               aria-label={language === "es" ? "Cambiar idioma a inglés" : "Switch language to Spanish"}
-              className="inline-flex min-h-[38px] items-center rounded-full border border-line bg-white px-3 font-mono text-[11px] font-bold uppercase text-ink"
+              className={`inline-flex min-h-[40px] items-center rounded-full border px-3 font-mono text-[11px] font-bold uppercase transition-colors ${
+                onHero
+                  ? "border-white/25 bg-white/10 text-white"
+                  : "border-line bg-white text-ink"
+              }`}
             >
               <span className="mr-1.5 h-1.5 w-1.5 rounded-full bg-canary border border-ink/20" />
               {language}
@@ -200,22 +251,26 @@ export default function Navbar() {
               onClick={() => setOpen((v) => !v)}
               aria-label={language === "en" ? "Open menu" : "Abrir menú"}
               aria-expanded={open}
-              className="flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded-xl border border-line bg-white/90 p-2"
+              className={`flex min-h-[44px] min-w-[44px] flex-col items-center justify-center gap-1.5 rounded-xl border p-2 transition-colors ${
+                onHero
+                  ? "border-white/25 bg-white/10"
+                  : "border-line bg-white/90"
+              }`}
             >
               <span
-                className={`block h-0.5 w-5 bg-ink transition-transform duration-300 ${
-                  open ? "translate-y-2 rotate-45" : ""
-                }`}
+                className={`block h-0.5 w-5 transition-transform duration-300 ${
+                  onHero ? "bg-white" : "bg-ink"
+                } ${open ? "translate-y-2 rotate-45" : ""}`}
               />
               <span
-                className={`block h-0.5 w-5 bg-ink transition-opacity duration-300 ${
-                  open ? "opacity-0" : ""
-                }`}
+                className={`block h-0.5 w-5 transition-opacity duration-300 ${
+                  onHero ? "bg-white" : "bg-ink"
+                } ${open ? "opacity-0" : ""}`}
               />
               <span
-                className={`block h-0.5 w-5 bg-ink transition-transform duration-300 ${
-                  open ? "-translate-y-2 -rotate-45" : ""
-                }`}
+                className={`block h-0.5 w-5 transition-transform duration-300 ${
+                  onHero ? "bg-white" : "bg-ink"
+                } ${open ? "-translate-y-2 -rotate-45" : ""}`}
               />
             </button>
           </div>

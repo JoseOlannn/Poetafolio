@@ -32,7 +32,7 @@ export default function Infocod() {
     <section id="infocod" className="scroll-mt-24 bg-paper-2/60 px-5 pt-4 pb-16 sm:px-6 md:pb-24 md:px-10">
       <div className="mx-auto max-w-6xl">
         <Reveal>
-          <div className="relative grid gap-10 overflow-hidden rounded-3xl bg-ink p-7 text-white shadow-[0_28px_64px_-28px_rgba(17,19,26,0.55)] sm:p-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:p-12">
+          <div className="relative grid gap-8 overflow-hidden rounded-3xl bg-ink p-6 text-white shadow-[0_28px_64px_-28px_rgba(17,19,26,0.55)] sm:gap-10 sm:p-10 lg:grid-cols-[0.92fr_1.08fr] lg:gap-12 lg:p-12">
             {/* Ambient decorative rings */}
             <div
               aria-hidden
@@ -73,16 +73,16 @@ export default function Infocod() {
             </div>
 
             {/* Right Column: Clean Divided Services List */}
-            <div className="relative z-10 flex flex-col justify-center border-t border-white/15 lg:border-t-0">
+            <div className="relative z-10 flex flex-col justify-center border-t border-white/15 pt-2 lg:border-t-0 lg:pt-0">
               {services.map((s) => (
                 <div
                   key={s.title}
-                  className="flex items-center justify-between gap-4 border-b border-white/15 py-3.5 first:border-t-0 lg:first:border-t"
+                  className="flex flex-col items-start gap-1 border-b border-white/15 py-3.5 first:border-t-0 sm:flex-row sm:items-center sm:justify-between sm:gap-4 lg:first:border-t"
                 >
                   <strong className="font-display text-sm font-bold text-white sm:text-[15px]">
                     {s.title}
                   </strong>
-                  <p className="max-w-[55%] text-right font-mono text-xs text-white/65">{s.desc}</p>
+                  <p className="text-left font-mono text-xs text-white/65 sm:max-w-[55%] sm:text-right">{s.desc}</p>
                 </div>
               ))}
             </div>

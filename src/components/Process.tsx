@@ -33,20 +33,31 @@ export default function Process() {
             const color = STEP_COLORS[i % STEP_COLORS.length];
             return (
               <Reveal key={step.index} delay={i * 0.05}>
-                <article className="relative border-t border-line pt-5">
-                  <span
-                    aria-hidden
-                    className="absolute -top-[5px] left-0 h-2.5 w-2.5 rounded-full"
-                    style={{ backgroundColor: color }}
-                  />
-                  {i < process.length - 1 && (
+                <article className="relative pt-1">
+                  <div className="mb-4 flex items-center gap-2" aria-hidden>
                     <span
-                      aria-hidden
-                      className="hidden lg:inline-block absolute -top-3.5 right-0 bg-paper pl-2 font-mono text-base font-bold text-indigo"
-                    >
-                      →
-                    </span>
-                  )}
+                      className="h-2.5 w-2.5 shrink-0 rounded-full"
+                      style={{ backgroundColor: color }}
+                    />
+                    <span className="h-px flex-1 bg-line" />
+                    {i < process.length - 1 && (
+                      <svg
+                        width="16"
+                        height="16"
+                        viewBox="0 0 16 16"
+                        fill="none"
+                        className="hidden shrink-0 text-indigo lg:block"
+                      >
+                        <path
+                          d="M2.5 8H13M9.5 4.5L13 8L9.5 11.5"
+                          stroke="currentColor"
+                          strokeWidth="1.6"
+                          strokeLinecap="round"
+                          strokeLinejoin="round"
+                        />
+                      </svg>
+                    )}
+                  </div>
 
                   <span className="font-mono text-xs font-bold text-indigo">{step.index}</span>
                   <h3 className="mt-2 font-display text-2xl font-bold tracking-tight text-ink">

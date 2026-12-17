@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Space_Grotesk, JetBrains_Mono } from "next/font/google";
 import { LanguageProvider } from "@/context/LanguageContext";
 import InteractiveBackground from "@/components/InteractiveBackground";
+import ScrollReset from "@/components/ScrollReset";
 import "./globals.css";
 
 const inter = Inter({
@@ -41,6 +42,7 @@ export default function RootLayout({
     >
       <body>
         <LanguageProvider>
+          <ScrollReset />
           <InteractiveBackground />
           {children}
         </LanguageProvider>
